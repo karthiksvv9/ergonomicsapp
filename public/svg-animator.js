@@ -57,6 +57,48 @@ function taperedLimbPath(x1, y1, x2, y2, r1, r2) {
   ].join(' ');
 }
 
+function resolvePoseAsset(routine, cameraOverride, pose) {
+  if (!routine) return null;
+  if (cameraOverride === 'face') return null;
+  if (routine.category === 'Eyes & Blink') return null;
+  if (routine.sceneMode === 'meditation') return null;
+
+  const id = (routine.id || '').toLowerCase();
+  const title = (routine.title || '').toLowerCase();
+
+  if (routine.walkSpeed > 0 || id.includes('walk') || id.includes('run') || id.includes('jog') || id.includes('march')) {
+    if (id.includes('run') || id.includes('jog') || id.includes('high-knee') || id.includes('bounce') || title.includes('run')) {
+      return './svg/poses/pose-run.svg';
+    }
+    return './svg/poses/pose-walk.svg';
+  }
+  if (routine.category === 'Neck' || id.includes('neck') || id.includes('chin')) {
+    return './svg/poses/pose-neck.svg';
+  }
+  if (routine.category === 'Wrists' || routine.category === 'Shoulders' || id.includes('wrist') || id.includes('hand') || id.includes('reach')) {
+    return './svg/poses/pose-hand.svg';
+  }
+  if (id.includes('leg') || id.includes('ankle') || id.includes('calf') || id.includes('knee') || id.includes('hamstring') || id.includes('glute')) {
+    return './svg/poses/pose-leg.svg';
+  }
+  if (routine.posture === 'Sit → Stand' || id.includes('stand-up')) {
+    if (pose && pose.hipY >= 165) {
+      return './svg/poses/pose-desk-sit.svg';
+    }
+    return './svg/poses/pose-stand-align.svg';
+  }
+  if (routine.posture === 'Standing') {
+    if (id.includes('align') || id.includes('posture') || id.includes('stand')) {
+      return './svg/poses/pose-stand-align.svg';
+    }
+    return './svg/poses/pose-stand-front.svg';
+  }
+  if (routine.sceneMode === 'desk-sit') {
+    return './svg/poses/pose-desk-sit.svg';
+  }
+  return './svg/poses/pose-chair-sit.svg';
+}
+
 function resolveDefaultCamera(routine) {
   if (routine.camera) return routine.camera;
   if (routine.category === 'Neck') return 'face';
@@ -154,6 +196,21 @@ export class SvgErgoAnimator {
     this.mote2 = el('circle', { cx: 318, cy: 92, r: 1.8, fill: 'var(--accent)', opacity: 0.18 });
     this.mote3 = el('circle', { cx: 266, cy: 52, r: 1.5, fill: 'var(--accent)', opacity: 0.2 });
     this.svg.append(this.mote1, this.mote2, this.mote3);
+
+    // Custom Navy-Blue Suit Pose SVG Layer (animated with live motion)
+    this.poseAssetGroup = el('g', { opacity: 0 });
+    this.poseAssetImg = el('image', {
+      x: 30,
+      y: 12,
+      width: 380,
+      height: 256,
+      preserveAspectRatio: 'xMidYMid meet',
+    });
+    this.poseAssetGroup.appendChild(this.poseAssetImg);
+    this.svg.appendChild(this.poseAssetGroup);
+    this.currentPoseAsset = null;
+    this.vectorWorld = el('g');
+    this.svg.appendChild(this.vectorWorld);
 
     // Breathing Aura Rings (for Meditation & Breathwork)
     this.breathAuraGroup = el('g', { opacity: 0 });
@@ -507,6 +564,18 @@ export class SvgErgoAnimator {
     this.rHandGroup.appendChild(el('ellipse', { cx: 3.3, cy: 1.9, rx: 1.4, ry: 2.6, transform: 'rotate(24 3.3 1.9)', fill: '#E8A882' }));
     this.rHandGroup.appendChild(el('path', { d: 'M-1.6 5.8 L-1.6 10.2 M0.2 6.2 L0.2 11.2 M1.9 5.8 L1.9 9.8', stroke: '#DC9A74', 'stroke-width': 1.3, 'stroke-linecap': 'round' }));
     this.svg.append(this.rSleevePath, this.rForearmPath, this.rHandGroup);
+
+    // Move all procedural vector scene nodes into this.vectorWorld so poseAsset toggles cleanly
+    let afterWorld = false;
+    for (const child of [...this.svg.childNodes]) {
+      if (child === this.vectorWorld) {
+        afterWorld = true;
+        continue;
+      }
+      if (afterWorld) {
+        this.vectorWorld.appendChild(child);
+      }
+    }
   }
 
   setRoutine(routineId) {
@@ -537,6 +606,9 @@ export class SvgErgoAnimator {
   }
 
   getTargetViewBox(headX, headY, hipX, hipY) {
+    if (resolvePoseAsset(this.routine, this.cameraOverride)) {
+      return { x: 0, y: 0, w: 440, h: 290 };
+    }
     const mode = this.cameraOverride === 'auto' ? resolveDefaultCamera(this.routine) : this.cameraOverride;
     if (mode === 'face') {
       const w = 132;
@@ -652,6 +724,68 @@ export class SvgErgoAnimator {
     this.mote1.setAttribute('cy', (76 + Math.sin(elapsedSec * 1.1) * 4).toFixed(1));
     this.mote2.setAttribute('cy', (92 + Math.cos(elapsedSec * 0.9) * 5).toFixed(1));
     this.mote3.setAttribute('cx', (266 + Math.sin(elapsedSec * 0.7) * 5).toFixed(1));
+
+    const poseAsset = resolvePoseAsset(this.routine, this.cameraOverride, pose);
+    if (poseAsset) {
+      if (this.currentPoseAsset !== poseAsset) {
+        this.currentPoseAsset = poseAsset;
+        this.poseAssetImg.setAttribute('href', poseAsset);
+      }
+      this.svg.setAttribute('viewBox', '0 0 440 290');
+      this.poseAssetGroup.setAttribute('opacity', 1);
+      this.poseAssetGroup.style.display = 'inline';
+      if (this.vectorWorld) {
+        this.vectorWorld.setAttribute('opacity', 0);
+        this.vectorWorld.style.display = 'none';
+      }
+      this.cleanSeatGroup.setAttribute('opacity', 0);
+      this.meditationMatGroup.setAttribute('opacity', 0);
+      this.chairGroup.setAttribute('opacity', 0);
+      this.deskGroup.setAttribute('opacity', 0);
+      this.floorLine.setAttribute('opacity', 1);
+      this.floorShadow.setAttribute('opacity', 0.06);
+      this.floorShadow.setAttribute('cx', '220');
+
+      // Subtle Live2D-style breathing, stride bounce, or ergonomic stretch sway
+      const breath = Math.sin(elapsedSec * 2.1);
+      let dx = 0;
+      let dy = breath * 1.8;
+      let rot = breath * 0.6;
+      if (walkSpeed > 0) {
+        const stride = Math.sin(elapsedSec * walkSpeed * Math.PI * 2);
+        dx = stride * 5.5;
+        dy = -Math.abs(Math.cos(elapsedSec * walkSpeed * Math.PI * 2)) * 4.5;
+        rot = stride * 1.4;
+      } else if (poseAsset.includes('pose-neck') || poseAsset.includes('pose-hand') || poseAsset.includes('pose-leg')) {
+        const sway = Math.sin(elapsedSec * 1.7);
+        rot = sway * 1.5;
+        dy = Math.abs(sway) * -2.2;
+      }
+      const scaleY = 1 + breath * 0.008;
+      this.poseAssetGroup.setAttribute(
+        'transform',
+        `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) rotate(${rot.toFixed(2)} 220 155) translate(220 268) scale(1 ${scaleY.toFixed(4)}) translate(-220 -268)`
+      );
+
+      if (this.onCueChange) {
+        this.onCueChange(pose.cue, cycleNum);
+      }
+      if (this.onTimerTick) {
+        const dur = this.routine.durationSec || 20;
+        const rem = Math.max(0, Math.ceil(dur - (elapsedSec % dur)));
+        const ratio = (elapsedSec % dur) / dur;
+        this.onTimerTick(rem, ratio);
+      }
+      return;
+    }
+
+    this.currentPoseAsset = null;
+    this.poseAssetGroup.setAttribute('opacity', 0);
+    this.poseAssetGroup.style.display = 'none';
+    if (this.vectorWorld) {
+      this.vectorWorld.setAttribute('opacity', 1);
+      this.vectorWorld.style.display = 'inline';
+    }
 
     this.cleanSeatGroup.setAttribute('opacity', 0);
     this.meditationMatGroup.setAttribute('opacity', 0);
