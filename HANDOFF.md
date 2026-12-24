@@ -130,7 +130,7 @@ All runtime state lives in `DESKWELL_HOME` (default `~/.deskwell/`):
 
 ## 4. Deep Dive: 2.5D SVG Character Rig & Animation Engine
 
-Reference vector artwork: [`assets/svg/anime-coach-reference.svg`](assets/svg/anime-coach-reference.svg)
+Reference vector artwork: [`assets/svg/coach-reference.svg`](assets/svg/coach-reference.svg)
 
 ### World Coordinate System (`440 × 290`)
 - Floor baseline: `y = 263` (walk track at `y = 271`).

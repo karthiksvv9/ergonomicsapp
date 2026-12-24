@@ -4,7 +4,7 @@
 
 If you spend eight hours a day staring at a bright monitor, you already know how the afternoon feels: stiff neck, dry burning eyes, tight wrists from typing, a slumped lower back, and realizing at 4:00 PM that you barely drank a single glass of water. Most break-reminder apps just flash a tiny text popup that you immediately dismiss and ignore.
 
-**DeskWell** takes a friendlier approach. It lives quietly in your macOS menu bar or desktop system tray—no browser tab, no web app, no Dock clutter—and gently opens a native popover when it is time to hydrate, rest your eyes, stretch, or stand up for an hourly walk. Inside, a **2.5D animated anime coach** demonstrates **66 guided ergonomics exercises** in real time, automatically zooming in close for eye blinking and 360° eye rolls, framing waist-up for hydration and wrist relief, and zooming out to full-body view when it is time to stand up from your desk and take a walk.
+**DeskWell** takes a friendlier approach. It lives quietly in your macOS menu bar or desktop system tray—no browser tab, no web app, no Dock clutter—and gently opens a native popover when it is time to hydrate, rest your eyes, stretch, or stand up for an hourly walk. Inside, a **2.5D animated business coach** demonstrates **66 guided ergonomics exercises** in real time, automatically zooming in close for eye blinking and 360° eye rolls, framing waist-up for hydration and wrist relief, and zooming out to full-body view when it is time to stand up from your desk and take a walk.
 
 ---
 
@@ -246,7 +246,7 @@ Want to fork DeskWell, swap the 2.5D anime coach SVG, add custom exercises, or p
 
 DeskWell is intentionally simple to read, hack on, and customize—with only Electron as a dependency and zero bundlers or build steps:
 
-- `assets/` — Reference SVG artwork (`assets/svg/anime-coach-reference.svg`, `deskwell-tray-icon.svg`, `architecture-diagram.svg`) and UI screenshots (`assets/screenshots/`).
+- `assets/` — Reference SVG artwork (`assets/svg/coach-reference.svg`, `deskwell-tray-icon.svg`, `architecture-diagram.svg`) and UI screenshots (`assets/screenshots/`).
 - `bin/deskwell.mjs` & `deskwell` — Single-command CLI launcher (`start`, `stop`, `status`, `--tray-only`, `--foreground`).
 - `electron/main.mjs` — Native `Tray`, frameless popover positioning, macOS menu bar countdown title, single-instance lock, and Electron `Notification` dispatch.
 - `electron/preload.cjs` — Secure `contextBridge` IPC API (`window.deskwell`) with `contextIsolation: true`.

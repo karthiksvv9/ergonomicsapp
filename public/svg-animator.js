@@ -100,9 +100,8 @@ export class SvgErgoAnimator {
     this.lastFrameTs = null;
     this.rafId = null;
 
-    this.hairSway = new Spring(0, 85, 8.5);
-    this.hairBounce = new Spring(0, 120, 10.5);
-    this.skirtSway = new Spring(0, 110, 10);
+    this.hairSway = new Spring(0, 95, 10);
+    this.hairBounce = new Spring(0, 120, 11);
     this.prevHeadX = 172;
     this.prevHeadY = 112;
 
@@ -119,35 +118,9 @@ export class SvgErgoAnimator {
     const defs = el('defs');
 
     const glow = el('radialGradient', { id: 'stageGlow', cx: '50%', cy: '44%', r: '56%' });
-    glow.appendChild(el('stop', { offset: '0%', 'stop-color': 'var(--accent)', 'stop-opacity': '0.13' }));
+    glow.appendChild(el('stop', { offset: '0%', 'stop-color': 'var(--accent)', 'stop-opacity': '0.11' }));
     glow.appendChild(el('stop', { offset: '100%', 'stop-color': 'var(--accent)', 'stop-opacity': '0' }));
     defs.appendChild(glow);
-
-    const skinGrad = el('linearGradient', { id: 'skinGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
-    skinGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#FFEBE0' }));
-    skinGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#FAD4C0' }));
-    defs.appendChild(skinGrad);
-
-    const hairGrad = el('linearGradient', { id: 'hairGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
-    hairGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#2E2640' }));
-    hairGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#1D172B' }));
-    defs.appendChild(hairGrad);
-
-    const cardiganGrad = el('linearGradient', { id: 'cardiganGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
-    cardiganGrad.appendChild(el('stop', { offset: '0%', 'stop-color': 'var(--accent)', 'stop-opacity': '1' }));
-    cardiganGrad.appendChild(el('stop', { offset: '100%', 'stop-color': 'var(--accent)', 'stop-opacity': '0.86' }));
-    defs.appendChild(cardiganGrad);
-
-    const irisGrad = el('linearGradient', { id: 'irisGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
-    irisGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#181336' }));
-    irisGrad.appendChild(el('stop', { offset: '45%', 'stop-color': 'var(--accent)' }));
-    irisGrad.appendChild(el('stop', { offset: '92%', 'stop-color': '#A5F3FC' }));
-    defs.appendChild(irisGrad);
-
-    const blushGrad = el('radialGradient', { id: 'blushGrad', cx: '50%', cy: '50%', r: '50%' });
-    blushGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#FF7E8B', 'stop-opacity': '0.45' }));
-    blushGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#FF7E8B', 'stop-opacity': '0' }));
-    defs.appendChild(blushGrad);
 
     const glassClip = el('clipPath', { id: 'glassClip' });
     glassClip.appendChild(el('rect', { x: -7, y: -16, width: 14, height: 22, rx: 3.5 }));
@@ -157,13 +130,14 @@ export class SvgErgoAnimator {
     winClip.appendChild(el('rect', { x: 298, y: 26, width: 108, height: 80, rx: 12 }));
     defs.appendChild(winClip);
 
+    // Almond eye clips for natural poised eyes
     const lEyeClip = el('clipPath', { id: 'lEyeClip' });
-    this.lEyeClipShape = el('path', { d: 'M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z' });
+    this.lEyeClipShape = el('path', { d: 'M-4.6 0.2 Q0 -3.2 4.4 0.2 Q0 3.0 -4.6 0.2 Z' });
     lEyeClip.appendChild(this.lEyeClipShape);
     defs.appendChild(lEyeClip);
 
     const rEyeClip = el('clipPath', { id: 'rEyeClip' });
-    this.rEyeClipShape = el('path', { d: 'M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z' });
+    this.rEyeClipShape = el('path', { d: 'M-4.4 0.2 Q0 -3.2 4.6 0.2 Q0 3.0 -4.4 0.2 Z' });
     rEyeClip.appendChild(this.rEyeClipShape);
     defs.appendChild(rEyeClip);
 
@@ -278,14 +252,14 @@ export class SvgErgoAnimator {
     this.faceOrbitalCircle = el('circle', {
       cx: 0,
       cy: 0,
-      r: 36,
+      r: 35,
       fill: 'none',
       stroke: 'var(--accent)',
-      'stroke-opacity': 0.2,
+      'stroke-opacity': 0.22,
       'stroke-width': 1.0,
       'stroke-dasharray': '3 4',
     });
-    this.faceOrbitalDot = el('circle', { cx: 0, cy: -36, r: 2.8, fill: 'var(--accent)', opacity: 0.8 });
+    this.faceOrbitalDot = el('circle', { cx: 0, cy: -35, r: 2.8, fill: 'var(--accent)', opacity: 0.8 });
     this.faceOrbitalGroup.append(this.faceOrbitalCircle, this.faceOrbitalDot);
     this.svg.appendChild(this.faceOrbitalGroup);
 
@@ -299,229 +273,177 @@ export class SvgErgoAnimator {
     this.alignGroup.append(this.alignLine, this.alignHalo, this.alignBadge, this.alignLabel);
     this.svg.appendChild(this.alignGroup);
 
-    // ===== JAPANESE ANIME GIRL CHARACTER =====
+    // ===== PROFESSIONAL BUSINESSWOMAN IN BLAZER SUIT =====
 
-    // Long Flowing Back Hair behind body (sways with secondary spring physics!)
-    this.longBackHairGroup = el('g');
-    this.longBackHairPath = el('path', {
-      d: 'M-22 -8 C-28 18, -30 48, -23 64 C-16 61, -13 54, -10 56 C-4 64, 4 64, 10 56 C13 54, 16 61, 23 64 C30 48, 28 18, 22 -8 C20 -24, -20 -24, -22 -8 Z',
-      fill: 'url(#hairGrad)',
+    // Shoulder-length Asymmetrical Lob Back Hair (curves inward cleanly above shoulders)
+    this.lobBackHairGroup = el('g');
+    this.lobBackHairPath = el('path', {
+      d: 'M-19 -6 C-24 6, -26 20, -21 31 C-17 34, -12 31, -13 27 C-10 28, 10 28, 13 27 C12 31, 17 34, 21 31 C26 20, 24 6, 19 -6 C17 -22, -17 -22, -19 -6 Z',
+      fill: '#1D1A3B',
     });
-    this.longBackHairGroup.appendChild(this.longBackHairPath);
-    this.svg.appendChild(this.longBackHairGroup);
+    this.lobHairHighlight = el('path', {
+      d: 'M11 -17 C19 -11, 23 6, 20 26 C18.5 29, 16.5 29, 15.5 27 C18.5 14, 17 -6, 11 -17 Z',
+      fill: '#2C315E',
+      opacity: 0.85,
+    });
+    this.lobBackHairGroup.append(this.lobBackHairPath, this.lobHairHighlight);
+    this.svg.appendChild(this.lobBackHairGroup);
 
-    // Back Arm (Left) — slim anime proportions
-    this.lSleevePath = el('path', { fill: 'var(--accent)', opacity: 0.78 });
-    this.lForearmPath = el('path', { fill: '#FAD4C0' });
+    // Back Arm (Left) — tailored blazer sleeve + delicate hand
+    this.lSleevePath = el('path', { fill: 'color-mix(in srgb, var(--accent) 36%, #162040)' });
+    this.lForearmPath = el('path', { fill: '#E8A882' });
     this.lHandGroup = el('g');
-    this.lHandGroup.appendChild(el('ellipse', { cx: 0, cy: 3.2, rx: 3.5, ry: 4.4, fill: '#FAD4C0' }));
-    this.lHandGroup.appendChild(el('path', { d: 'M-1.7 5.8 L-1.7 10.2 M0.2 6.2 L0.2 11.2 M2.0 5.8 L2.0 9.8', stroke: '#E5B49A', 'stroke-width': 1.3, 'stroke-linecap': 'round' }));
+    this.lHandGroup.appendChild(el('ellipse', { cx: 0, cy: 3.0, rx: 3.4, ry: 4.3, fill: '#E8A882' }));
+    this.lHandGroup.appendChild(el('path', { d: 'M-1.5 5.6 L-1.5 9.8 M0.2 6.0 L0.2 10.6 M1.9 5.6 L1.9 9.4', stroke: '#D28E68', 'stroke-width': 1.25, 'stroke-linecap': 'round' }));
     this.svg.append(this.lSleevePath, this.lForearmPath, this.lHandGroup);
 
-    // Back Leg (Left) — slender thigh, shin, white ankle sock & sleek Mary-Jane loafer
-    this.lThighPath = el('path', { fill: '#F7D2BD' });
-    this.lShinPath = el('path', { fill: '#F5CCB6' });
-    this.lSockPath = el('path', { fill: '#E2E8F0' });
+    // Back Leg (Left) — tailored navy suit trouser + office flat/pump
+    this.lThighPath = el('path', { fill: 'color-mix(in srgb, var(--accent) 26%, #131A33)' });
+    this.lShinPath = el('path', { fill: 'color-mix(in srgb, var(--accent) 22%, #10162B)' });
     this.lShoeGroup = el('g');
-    this.lShoeGroup.appendChild(el('path', { d: 'M-4.5 -0.5 C-4.5 -3.5 3.5 -4 8.5 -0.5 L14 2 C15.5 3 14.5 5.2 11.5 5.2 L-4.5 5.2 Z', fill: '#272033' }));
-    this.lShoeGroup.appendChild(el('path', { d: 'M-1 -1.5 Q3 0.2 6.5 -1.5', fill: 'none', stroke: '#4A3F5E', 'stroke-width': 1.1 }));
-    this.svg.append(this.lThighPath, this.lShinPath, this.lSockPath, this.lShoeGroup);
+    this.lShoeGroup.appendChild(el('path', { d: 'M-4.5 0 C-4.5 -3 2 -3.5 6.5 0 L14 2.5 C15.5 3.2 14.5 5 11.5 5 L-4.5 5 Z', fill: '#151226' }));
+    this.svg.append(this.lThighPath, this.lShinPath, this.lShoeGroup);
 
-    // Front Leg (Right)
-    this.rThighPath = el('path', { fill: 'url(#skinGrad)' });
-    this.rShinPath = el('path', { fill: '#FFE5D6' });
-    this.rSockPath = el('path', { fill: '#FFFFFF' });
+    // Front Leg (Right) — tailored suit trouser + office flat/pump
+    this.rThighPath = el('path', { fill: 'color-mix(in srgb, var(--accent) 36%, #1A2447)' });
+    this.rShinPath = el('path', { fill: 'color-mix(in srgb, var(--accent) 32%, #161F3E)' });
     this.rShoeGroup = el('g');
-    this.rShoeGroup.appendChild(el('path', { d: 'M-4.5 -0.5 C-4.5 -3.5 3.5 -4 8.5 -0.5 L14.5 2 C16 3 15 5.2 12 5.2 L-4.5 5.2 Z', fill: '#352C44' }));
-    this.rShoeGroup.appendChild(el('path', { d: 'M-1 -1.5 Q3 0.2 6.5 -1.5', fill: 'none', stroke: '#5C4E73', 'stroke-width': 1.1 }));
-    this.svg.append(this.rThighPath, this.rShinPath, this.rSockPath, this.rShoeGroup);
+    this.rShoeGroup.appendChild(el('path', { d: 'M-4.5 0 C-4.5 -3 2 -3.5 6.5 0 L14.5 2.5 C16 3.2 15 5 12 5 L-4.5 5 Z', fill: '#1C1833' }));
+    this.svg.append(this.rThighPath, this.rShinPath, this.rShoeGroup);
 
-    // Pleated Skirt (flows over hips)
-    this.skirtGroup = el('g');
-    this.skirtPath = el('path', { fill: '#282B42' });
-    this.skirtPleats = el('path', { fill: 'none', stroke: '#191B2C', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: 0.65 });
-    this.skirtTrim = el('path', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.4, opacity: 0.55 });
-    this.skirtGroup.append(this.skirtPath, this.skirtPleats, this.skirtTrim);
-    this.svg.appendChild(this.skirtGroup);
-
-    // Torso — fitted office cardigan over crisp white blouse + ribbon
+    // Torso — Tailored Business Suit Blazer + White Collared Dress Shirt + Notched Lapels
     this.torsoGroup = el('g');
-    this.cardiganPath = el('path', { fill: 'url(#cardiganGrad)' });
-    this.blouseV = el('path', { fill: '#FFFFFF' });
-    this.collarL = el('path', { fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': 0.7 });
-    this.collarR = el('path', { fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': 0.7 });
-    this.ribbonGroup = el('g');
-    this.ribbonGroup.appendChild(el('path', { d: 'M-1.5 1 L-7 -2 L-6 4 Z M1.5 1 L7 -2 L6 4 Z', fill: 'var(--accent)' }));
-    this.ribbonGroup.appendChild(el('path', { d: 'M-1.5 2 L-4 10 L-1 9.5 Z M1.5 2 L4 10 L1 9.5 Z', fill: 'var(--accent)', opacity: 0.85 }));
-    this.ribbonGroup.appendChild(el('circle', { cx: 0, cy: 1.5, r: 2.0, fill: '#FFFFFF', opacity: 0.85 }));
-    this.torsoGroup.append(this.cardiganPath, this.blouseV, this.collarL, this.collarR, this.ribbonGroup);
+    this.blazerLowerPath = el('path', { fill: 'color-mix(in srgb, var(--accent) 32%, #151F3D)' });
+    this.blazerPath = el('path', { fill: 'color-mix(in srgb, var(--accent) 52%, #1F3263)' });
+    this.shirtVPath = el('path', { fill: '#FFFFFF' });
+    this.shirtFoldLine = el('path', { fill: 'none', stroke: '#CBD5E1', 'stroke-width': 0.9, 'stroke-linecap': 'round' });
+    this.shirtCollarL = el('path', { fill: '#FFFFFF', stroke: '#E2E8F0', 'stroke-width': 0.7 });
+    this.shirtCollarR = el('path', { fill: '#FFFFFF', stroke: '#E2E8F0', 'stroke-width': 0.7 });
+    this.lapelL = el('path', { fill: 'color-mix(in srgb, var(--accent) 72%, #284680)' });
+    this.lapelR = el('path', { fill: 'color-mix(in srgb, var(--accent) 72%, #284680)' });
+    this.torsoGroup.append(
+      this.blazerLowerPath,
+      this.blazerPath,
+      this.shirtVPath,
+      this.shirtFoldLine,
+      this.shirtCollarL,
+      this.shirtCollarR,
+      this.lapelL,
+      this.lapelR
+    );
     this.svg.appendChild(this.torsoGroup);
 
-    // Slender Anime Neck + Soft Chin Shadow
-    this.neckPath = el('path', { fill: '#FAD4C0' });
-    this.neckShadow = el('ellipse', { cx: 0, cy: 0, rx: 4.2, ry: 2.5, fill: '#E2AC91', opacity: 0.55 });
+    // Graceful Neck & Under-Chin Shadow
+    this.neckPath = el('path', { fill: '#F0B28B' });
+    this.neckShadow = el('path', { fill: '#DE9A72', opacity: 0.75 });
     this.svg.append(this.neckPath, this.neckShadow);
 
-    // ===== JAPANESE ANIME GIRL HEAD (2.5D Live2D RIG) =====
+    // ===== FLAT-VECTOR PROFESSIONAL WOMAN HEAD (2.5D RIG) =====
     this.headGroup = el('g');
 
-    // Crown back hair cap
+    // Back hair crown cap
     this.crownBackHair = el('path', {
-      d: 'M-20.5 -4 C-22 -22, 22 -22, 20.5 -4 C20 6, 17 15, 13 18 C6 20, -6 20, -13 18 C-17 15, -20 6, -20.5 -4 Z',
-      fill: 'url(#hairGrad)',
+      d: 'M-18.5 -5 C-20 -22, 20 -22, 18.5 -5 C18 6, 15 14, 11 17 L-11 17 C-15 14, -18 6, -18.5 -5 Z',
+      fill: '#1D1A3B',
     });
 
-    // Delicate Ears
-    this.earLeft = el('ellipse', { cx: -17.5, cy: 3.5, rx: 2.8, ry: 4.5, fill: '#FAD4C0' });
-    this.earRight = el('ellipse', { cx: 17.5, cy: 3.5, rx: 2.8, ry: 4.5, fill: '#FAD4C0' });
+    // Ears + White Pearl Stud Earrings
+    this.earLeftGroup = el('g');
+    this.earLeft = el('ellipse', { cx: -15.8, cy: 3.0, rx: 2.6, ry: 4.4, fill: '#EAAC86' });
+    this.earringL = el('circle', { cx: -15.6, cy: 6.4, r: 1.5, fill: '#FFFFFF' });
+    this.earLeftGroup.append(this.earLeft, this.earringL);
 
-    // Anime V-Chin Face Contour
+    this.earRightGroup = el('g');
+    this.earRight = el('ellipse', { cx: 15.8, cy: 3.0, rx: 2.6, ry: 4.4, fill: '#EAAC86' });
+    this.earringR = el('circle', { cx: 15.6, cy: 6.4, r: 1.5, fill: '#FFFFFF' });
+    this.earRightGroup.append(this.earRight, this.earringR);
+
+    // Refined Oval Jawline
     this.faceContour = el('path', {
-      d: 'M-17.2 -6 C-17.8 5.5, -13.5 15.5, -5.2 20.5 Q0 23.0 5.2 20.5 C13.5 15.5, 17.8 5.5, 17.2 -6 C17.2 -20, -17.2 -20, -17.2 -6 Z',
-      fill: 'url(#skinGrad)',
+      d: 'M-15.6 -5 C-16.0 6.5, -11.5 16.0, -4.4 20.2 Q0 22.4 4.4 20.2 C11.5 16.0, 16.0 6.5, 15.6 -5 C15.6 -18.5, -15.6 -18.5, -15.6 -5 Z',
+      fill: '#F4BC94',
     });
 
     // 2.5D Face Features
     this.faceFeatures = el('g');
 
-    // Soft anime cheek blush + tiny highlight dots
-    this.blushL = el('ellipse', { cx: -10.2, cy: 8.2, rx: 4.8, ry: 2.6, fill: 'url(#blushGrad)' });
-    this.blushR = el('ellipse', { cx: 10.2, cy: 8.2, rx: 4.8, ry: 2.6, fill: 'url(#blushGrad)' });
-
-    // Large Luminous Left Anime Eye
-    this.lEyeGroup = el('g', { transform: 'translate(-7.6, 2.2)' });
-    this.lSclera = el('path', { d: 'M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z', fill: '#FFFFFF' });
+    // Poised Almond Left Eye (warm dark-brown iris + winged upper lash)
+    this.lEyeGroup = el('g', { transform: 'translate(-6.6, 0.8)' });
+    this.lSclera = el('path', { d: 'M-4.6 0.2 Q0 -3.2 4.4 0.2 Q0 3.0 -4.6 0.2 Z', fill: '#FFFFFF' });
     const lIrisWrap = el('g', { 'clip-path': 'url(#lEyeClip)' });
     this.lIris = el('g');
-    this.lIris.appendChild(el('ellipse', { cx: 0, cy: 0.4, rx: 3.7, ry: 4.5, fill: 'url(#irisGrad)' }));
-    this.lIris.appendChild(el('ellipse', { cx: 0, cy: 0.2, rx: 1.7, ry: 2.0, fill: '#120D24' }));
-    this.lIris.appendChild(el('ellipse', { cx: 0, cy: 3.2, rx: 2.3, ry: 1.1, fill: '#FFFFFF', opacity: 0.32 }));
-    this.lIris.appendChild(el('circle', { cx: -1.4, cy: -1.6, r: 1.35, fill: '#FFFFFF' }));
-    this.lIris.appendChild(el('circle', { cx: 1.5, cy: 1.8, r: 0.65, fill: '#FFFFFF', opacity: 0.9 }));
-    this.lLidCover = el('path', { d: 'M-6.5 -7 L6.5 -7 L6.5 1 L-6.5 1 Z', fill: '#FFE7DA' });
+    this.lIris.appendChild(el('circle', { cx: 0, cy: 0.1, r: 2.55, fill: '#5B2C20' }));
+    this.lIris.appendChild(el('circle', { cx: 0, cy: 0.1, r: 1.2, fill: '#22100B' }));
+    this.lIris.appendChild(el('circle', { cx: -0.9, cy: -0.9, r: 0.75, fill: '#FFFFFF' }));
+    this.lLidCover = el('path', { d: 'M-5.5 -4.5 L5.5 -4.5 L5.5 0.5 L-5.5 0.5 Z', fill: '#F4BC94' });
     lIrisWrap.append(this.lIris, this.lLidCover);
     this.lUpperLash = el('path', {
-      d: 'M-5.8 0.2 C-4.4 -5.8 4.0 -6.0 5.4 0.2',
+      d: 'M-5.2 -0.3 Q0 -3.5 4.4 0.1',
       fill: 'none',
-      stroke: '#201930',
-      'stroke-width': 1.85,
+      stroke: '#1B162E',
+      'stroke-width': 1.35,
       'stroke-linecap': 'round',
     });
-    this.lLowerLash = el('path', {
-      d: 'M-3.0 4.4 Q0 5.0 3.0 4.3',
-      fill: 'none',
-      stroke: '#8D6E7A',
-      'stroke-width': 0.55,
-      'stroke-linecap': 'round',
-      opacity: 0.32,
-    });
-    this.lEyeGroup.append(this.lSclera, lIrisWrap, this.lUpperLash, this.lLowerLash);
+    this.lEyeGroup.append(this.lSclera, lIrisWrap, this.lUpperLash);
 
-    // Large Luminous Right Anime Eye
-    this.rEyeGroup = el('g', { transform: 'translate(7.6, 2.2)' });
-    this.rSclera = el('path', { d: 'M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z', fill: '#FFFFFF' });
+    // Poised Almond Right Eye
+    this.rEyeGroup = el('g', { transform: 'translate(6.6, 0.8)' });
+    this.rSclera = el('path', { d: 'M-4.4 0.2 Q0 -3.2 4.6 0.2 Q0 3.0 -4.4 0.2 Z', fill: '#FFFFFF' });
     const rIrisWrap = el('g', { 'clip-path': 'url(#rEyeClip)' });
     this.rIris = el('g');
-    this.rIris.appendChild(el('ellipse', { cx: 0, cy: 0.4, rx: 3.7, ry: 4.5, fill: 'url(#irisGrad)' }));
-    this.rIris.appendChild(el('ellipse', { cx: 0, cy: 0.2, rx: 1.7, ry: 2.0, fill: '#120D24' }));
-    this.rIris.appendChild(el('ellipse', { cx: 0, cy: 3.2, rx: 2.3, ry: 1.1, fill: '#FFFFFF', opacity: 0.32 }));
-    this.rIris.appendChild(el('circle', { cx: -1.4, cy: -1.6, r: 1.35, fill: '#FFFFFF' }));
-    this.rIris.appendChild(el('circle', { cx: 1.5, cy: 1.8, r: 0.65, fill: '#FFFFFF', opacity: 0.9 }));
-    this.rLidCover = el('path', { d: 'M-6.5 -7 L6.5 -7 L6.5 1 L-6.5 1 Z', fill: '#FFE7DA' });
+    this.rIris.appendChild(el('circle', { cx: 0, cy: 0.1, r: 2.55, fill: '#5B2C20' }));
+    this.rIris.appendChild(el('circle', { cx: 0, cy: 0.1, r: 1.2, fill: '#22100B' }));
+    this.rIris.appendChild(el('circle', { cx: -0.9, cy: -0.9, r: 0.75, fill: '#FFFFFF' }));
+    this.rLidCover = el('path', { d: 'M-5.5 -4.5 L5.5 -4.5 L5.5 0.5 L-5.5 0.5 Z', fill: '#F4BC94' });
     rIrisWrap.append(this.rIris, this.rLidCover);
     this.rUpperLash = el('path', {
-      d: 'M-5.4 0.2 C-4.0 -6.0 4.4 -5.8 5.8 0.2',
+      d: 'M-4.4 0.1 Q0 -3.5 5.2 -0.3',
       fill: 'none',
-      stroke: '#201930',
-      'stroke-width': 1.85,
+      stroke: '#1B162E',
+      'stroke-width': 1.35,
       'stroke-linecap': 'round',
     });
-    this.rLowerLash = el('path', {
-      d: 'M-3.0 4.3 Q0 5.0 3.0 4.4',
-      fill: 'none',
-      stroke: '#8D6E7A',
-      'stroke-width': 0.55,
-      'stroke-linecap': 'round',
-      opacity: 0.32,
-    });
-    this.rEyeGroup.append(this.rSclera, rIrisWrap, this.rUpperLash, this.rLowerLash);
+    this.rEyeGroup.append(this.rSclera, rIrisWrap, this.rUpperLash);
 
-    // Delicate Curved Anime Eyebrows
-    this.lBrow = el('path', { d: 'M-11.5 -5.8 Q-7.5 -7.5 -3.6 -5.8', fill: 'none', stroke: '#3A304D', 'stroke-width': 0.95, 'stroke-linecap': 'round' });
-    this.rBrow = el('path', { d: 'M3.6 -5.8 Q7.5 -7.5 11.5 -5.8', fill: 'none', stroke: '#3A304D', 'stroke-width': 0.95, 'stroke-linecap': 'round' });
+    // Clean Arched Eyebrows
+    this.lBrow = el('path', { d: 'M-10.8 -3.6 Q-6.8 -5.8 -3.0 -3.8', fill: 'none', stroke: '#241E38', 'stroke-width': 1.45, 'stroke-linecap': 'round' });
+    this.rBrow = el('path', { d: 'M3.0 -3.8 Q6.8 -5.8 10.8 -3.6', fill: 'none', stroke: '#241E38', 'stroke-width': 1.45, 'stroke-linecap': 'round' });
 
-    // Delicate Anime Nose & Sweet Smile
-    this.nosePath = el('path', { d: 'M-0.3 8.8 L0.4 9.8', fill: 'none', stroke: '#D49880', 'stroke-width': 0.9, 'stroke-linecap': 'round' });
-    this.mouthPath = el('path', { d: 'M-3.0 14.8 Q0 17.0 3.0 14.8', fill: 'none', stroke: '#C86D6D', 'stroke-width': 1.25, 'stroke-linecap': 'round' });
+    // Subtle Nose Bridge Shadow & Tip + Crimson Berry Lips
+    this.noseShadow = el('path', { d: 'M-1.2 1.5 L-1.4 7.6 Q-0.6 9.2 0.8 8.6', fill: 'none', stroke: '#E09C74', 'stroke-width': 1.1, 'stroke-linecap': 'round' });
+    this.lipsGroup = el('g');
+    this.lipsGroup.appendChild(
+      el('path', { d: 'M-4.2 13.4 Q-1.8 12.2 0 13.0 Q1.8 12.2 4.2 13.4 Q0 16.4 -4.2 13.4 Z', fill: '#B22A49' })
+    );
+    this.lipsGroup.appendChild(
+      el('path', { d: 'M-3.6 13.5 Q0 14.3 3.6 13.5', fill: 'none', stroke: '#8C1D37', 'stroke-width': 0.75, 'stroke-linecap': 'round' })
+    );
 
     this.faceFeatures.append(
-      this.blushL,
-      this.blushR,
       this.lEyeGroup,
       this.rEyeGroup,
       this.lBrow,
       this.rBrow,
-      this.nosePath,
-      this.mouthPath
+      this.noseShadow,
+      this.lipsGroup
     );
 
-    // Lush Sweeping Anime Front Bangs + Angel-Halo Highlight + Hime Side Locks + Cute Hair Clip
+    // Sleek Asymmetrical Side-Parted Hair Crown & Sweeping Forehead Bangs
     this.frontHairGroup = el('g');
-    this.frontHairPath = el('path', {
-      d: [
-        'M-20.2 -3',
-        'C-21.2 -21.5, 21.2 -21.5, 20.2 -3',
-        'C18.5 -5.8, 16.2 -7.2, 13.8 -3.2',
-        'C12.0 -7.0, 9.6 -7.6, 7.2 -3.6',
-        'C5.4 -7.0, 3.0 -7.6, 0.6 -2.6',
-        'C-1.4 -7.0, -4.0 -7.6, -6.4 -3.4',
-        'C-8.8 -7.0, -11.4 -7.0, -13.8 -3.0',
-        'C-16.0 -6.6, -18.2 -5.5, -20.2 -3 Z',
-      ].join(' '),
-      fill: 'url(#hairGrad)',
+    this.sideSweepLeft = el('path', {
+      d: 'M-17.2 -3 C-18.8 -19.5, 4 -24.5, 11.2 -17.0 C5 -14.5, -9 -7.5, -15.4 0.8 C-16.5 -0.8, -17.0 -2.0, -17.2 -3 Z',
+      fill: '#1D1A3B',
     });
-    // Anime angel-halo hair sheen
-    this.hairHalo = el('path', {
-      d: 'M-11.5 -12.8 Q-6 -14.8 -1.5 -13.2 M3.5 -13.2 Q8 -14.5 12 -12.4',
-      fill: 'none',
-      stroke: '#FFFFFF',
-      'stroke-opacity': 0.22,
-      'stroke-width': 1.6,
-      'stroke-linecap': 'round',
+    this.sideSweepRight = el('path', {
+      d: 'M10.2 -17.5 C16.5 -16.2, 18.8 -7.5, 16.8 1.5 C15.2 -3.5, 13.2 -11.5, 9.5 -16.0 Z',
+      fill: '#2B305C',
     });
-    // Ahoge (cute subtle anime hair strand at crown)
-    this.ahoge = el('path', {
-      d: 'M0 -19.5 Q3 -25.5 8 -23 Q4 -21.5 1.5 -19.5',
-      fill: 'none',
-      stroke: '#2B233B',
-      'stroke-width': 1.5,
-      'stroke-linecap': 'round',
-    });
-    // Long Face-Framing Hime Side Locks (tuck smoothly from crown past chin)
-    this.sideLockL = el('path', {
-      d: 'M-19.5 -7 C-21.5 4, -20.0 17, -14.5 27.5 C-13.2 20, -14.5 10, -15.5 -4 Z',
-      fill: 'url(#hairGrad)',
-    });
-    this.sideLockR = el('path', {
-      d: 'M19.5 -7 C21.5 4, 20.0 17, 14.5 27.5 C13.2 20, 14.5 10, 15.5 -4 Z',
-      fill: 'url(#hairGrad)',
-    });
-    // Cute Accent Hairpin
-    this.hairClip = el('rect', {
-      x: 11.5,
-      y: -9.5,
-      width: 5.5,
-      height: 2.0,
-      rx: 1,
-      transform: 'rotate(24 14 -8.5)',
-      fill: 'var(--accent)',
-    });
-    this.frontHairGroup.append(this.frontHairPath, this.hairHalo, this.ahoge, this.sideLockL, this.sideLockR, this.hairClip);
+    this.frontHairGroup.append(this.sideSweepLeft, this.sideSweepRight);
 
     this.headGroup.append(
       this.crownBackHair,
-      this.earLeft,
-      this.earRight,
+      this.earLeftGroup,
+      this.earRightGroup,
       this.faceContour,
       this.faceFeatures,
       this.frontHairGroup
@@ -538,13 +460,13 @@ export class SvgErgoAnimator {
     );
     this.svg.appendChild(this.glassGroup);
 
-    // Front Arm (Right) — slim cardigan sleeve + delicate forearm & hand
-    this.rSleevePath = el('path', { fill: 'var(--accent)' });
-    this.rForearmPath = el('path', { fill: 'url(#skinGrad)' });
+    // Front Arm (Right) — tailored blazer sleeve + slender wrist & hand
+    this.rSleevePath = el('path', { fill: 'color-mix(in srgb, var(--accent) 46%, #1B2954)' });
+    this.rForearmPath = el('path', { fill: '#F4BC94' });
     this.rHandGroup = el('g');
-    this.rHandGroup.appendChild(el('ellipse', { cx: 0, cy: 3.2, rx: 3.6, ry: 4.5, fill: '#FFE7DA' }));
-    this.rHandGroup.appendChild(el('ellipse', { cx: 3.4, cy: 2.0, rx: 1.5, ry: 2.7, transform: 'rotate(24 3.4 2.0)', fill: '#FAD4C0' }));
-    this.rHandGroup.appendChild(el('path', { d: 'M-1.7 6.0 L-1.7 10.6 M0.2 6.4 L0.2 11.6 M2.0 6.0 L2.0 10.2', stroke: '#E5B49A', 'stroke-width': 1.35, 'stroke-linecap': 'round' }));
+    this.rHandGroup.appendChild(el('ellipse', { cx: 0, cy: 3.0, rx: 3.5, ry: 4.4, fill: '#F4BC94' }));
+    this.rHandGroup.appendChild(el('ellipse', { cx: 3.3, cy: 1.9, rx: 1.4, ry: 2.6, transform: 'rotate(24 3.3 1.9)', fill: '#E8A882' }));
+    this.rHandGroup.appendChild(el('path', { d: 'M-1.6 5.8 L-1.6 10.2 M0.2 6.2 L0.2 11.2 M1.9 5.8 L1.9 9.8', stroke: '#DC9A74', 'stroke-width': 1.3, 'stroke-linecap': 'round' }));
     this.svg.append(this.rSleevePath, this.rForearmPath, this.rHandGroup);
   }
 
@@ -714,7 +636,7 @@ export class SvgErgoAnimator {
       this.floorShadow.setAttribute('cx', '196');
     }
 
-    const breath = Math.sin(elapsedSec * 2.1) * 1.2;
+    const breath = Math.sin(elapsedSec * 2.1) * 1.1;
     const autoBlinkPhase = elapsedSec % 4.3;
     const autoBlink = autoBlinkPhase > 4.12 ? Math.sin(((autoBlinkPhase - 4.12) / 0.18) * Math.PI) : 0;
     const blinkAmt = clamp(Math.max(pose.blink, autoBlink), 0, 1);
@@ -722,7 +644,7 @@ export class SvgErgoAnimator {
     const hipX = pose.hipX;
     const hipY = pose.hipY;
 
-    // Slender Anime Legs + White Ankle Socks + Loafers
+    // Tailored Suit Trousers & Shoes
     const thighLen = 50;
     const shinLen = 50;
     const lHipX = hipX - 3;
@@ -730,195 +652,176 @@ export class SvgErgoAnimator {
 
     const lKnee = limbEnd(lHipX, hipY, pose.lThigh, thighLen);
     const lAnkle = limbEnd(lKnee.x, lKnee.y, pose.lShin, shinLen);
-    const lSockTop = limbEnd(lKnee.x, lKnee.y, pose.lShin, shinLen - 14);
-    this.lThighPath.setAttribute('d', taperedLimbPath(lHipX, hipY, lKnee.x, lKnee.y, 6.8, 5.0));
-    this.lShinPath.setAttribute('d', taperedLimbPath(lKnee.x, lKnee.y, lSockTop.x, lSockTop.y, 4.9, 3.8));
-    this.lSockPath.setAttribute('d', taperedLimbPath(lSockTop.x, lSockTop.y, lAnkle.x, lAnkle.y, 3.8, 3.4));
+    this.lThighPath.setAttribute('d', taperedLimbPath(lHipX, hipY, lKnee.x, lKnee.y, 7.6, 5.6));
+    this.lShinPath.setAttribute('d', taperedLimbPath(lKnee.x, lKnee.y, lAnkle.x, lAnkle.y, 5.5, 4.1));
     this.lShoeGroup.setAttribute('transform', `translate(${lAnkle.x.toFixed(1)}, ${Math.min(258, lAnkle.y).toFixed(1)})`);
 
     const rKnee = limbEnd(rHipX, hipY, pose.rThigh, thighLen);
     const rAnkle = limbEnd(rKnee.x, rKnee.y, pose.rShin, shinLen);
-    const rSockTop = limbEnd(rKnee.x, rKnee.y, pose.rShin, shinLen - 14);
-    this.rThighPath.setAttribute('d', taperedLimbPath(rHipX, hipY, rKnee.x, rKnee.y, 7.1, 5.2));
-    this.rShinPath.setAttribute('d', taperedLimbPath(rKnee.x, rKnee.y, rSockTop.x, rSockTop.y, 5.1, 3.9));
-    this.rSockPath.setAttribute('d', taperedLimbPath(rSockTop.x, rSockTop.y, rAnkle.x, rAnkle.y, 3.9, 3.5));
+    this.rThighPath.setAttribute('d', taperedLimbPath(rHipX, hipY, rKnee.x, rKnee.y, 7.9, 5.8));
+    this.rShinPath.setAttribute('d', taperedLimbPath(rKnee.x, rKnee.y, rAnkle.x, rAnkle.y, 5.7, 4.2));
     this.rShoeGroup.setAttribute('transform', `translate(${rAnkle.x.toFixed(1)}, ${Math.min(258, rAnkle.y).toFixed(1)})`);
 
-    // Spine & Torso (slender anime waist + fitted cardigan)
+    // Spine & Blazer Suit Torso
     const leanRad = ((pose.torsoLean + pose.slouch * 14) * Math.PI) / 180;
     const torsoLen = 65 - pose.slouch * 4;
     const shoulderCenterX = hipX + Math.sin(leanRad) * torsoLen;
     const shoulderCenterY = hipY - Math.cos(leanRad) * torsoLen + pose.shoulderLift - breath * 0.45;
 
     const twistShift = pose.torsoTwist * 10;
-    const chestHalfW = 13.5 - Math.abs(pose.torsoTwist) * 2.5 + breath * 0.35;
-    const waistHalfW = 10.5;
+    const chestHalfW = 15.0 - Math.abs(pose.torsoTwist) * 2.5 + breath * 0.35;
+    const waistHalfW = 11.2;
     const sx = shoulderCenterX + twistShift * 0.4;
+    const cx = sx + clamp(pose.headTurn, -1, 1) * 2.5;
 
-    // Pleated Skirt adapting naturally between seated and standing/walking
-    const sitFactor = clamp((pose.lThigh + pose.rThigh) / 160, 0, 1);
-    const skirtFlare = this.skirtSway.step(walkSpeed > 0 ? Math.sin(walkPhase) * 3.5 : 0, dt);
-    const skirtTopY = hipY - 5;
-    const skirtBotY = hipY + lerp(24, 10, sitFactor);
-    const skirtFrontX = hipX + lerp(19, 36, sitFactor) + skirtFlare * 0.5;
-    const skirtBackX = hipX - lerp(19, 13, sitFactor) + skirtFlare * 0.5;
-    this.skirtPath.setAttribute(
+    this.blazerLowerPath.setAttribute(
       'd',
-      `M ${hipX - waistHalfW} ${skirtTopY} L ${hipX + waistHalfW} ${skirtTopY} Q ${hipX + 18} ${(skirtTopY + skirtBotY) * 0.5} ${skirtFrontX.toFixed(1)} ${skirtBotY.toFixed(1)} Q ${hipX} ${(skirtBotY + 3).toFixed(1)} ${skirtBackX.toFixed(1)} ${skirtBotY.toFixed(1)} Q ${hipX - 15} ${(skirtTopY + skirtBotY) * 0.5} ${hipX - waistHalfW} ${skirtTopY} Z`
+      `M ${hipX - waistHalfW - 1.5} ${hipY + 6} L ${hipX - waistHalfW} ${hipY - 12} L ${hipX + waistHalfW} ${hipY - 12} L ${hipX + waistHalfW + 1.5} ${hipY + 6} Z`
     );
-    this.skirtPleats.setAttribute(
-      'd',
-      `M ${hipX - 5} ${skirtTopY + 3} L ${(hipX - 8 + skirtFlare * 0.4).toFixed(1)} ${skirtBotY.toFixed(1)} M ${hipX + 2} ${skirtTopY + 3} L ${(hipX + 5 + sitFactor * 8 + skirtFlare * 0.4).toFixed(1)} ${skirtBotY.toFixed(1)}`
-    );
-    this.skirtTrim.setAttribute(
-      'd',
-      `M ${skirtBackX.toFixed(1)} ${(skirtBotY - 2.5).toFixed(1)} Q ${hipX} ${(skirtBotY + 0.5).toFixed(1)} ${skirtFrontX.toFixed(1)} ${(skirtBotY - 2.5).toFixed(1)}`
-    );
-
-    // Cardigan Torso + White Blouse Collar + Ribbon
-    this.cardiganPath.setAttribute(
+    this.blazerPath.setAttribute(
       'd',
       [
-        `M ${hipX - waistHalfW} ${hipY - 3}`,
+        `M ${hipX - waistHalfW} ${hipY - 10}`,
         `Q ${hipX - 11 + pose.slouch * 5} ${(hipY + shoulderCenterY) * 0.5}, ${sx - chestHalfW} ${shoulderCenterY}`,
         `Q ${sx} ${shoulderCenterY - 3}, ${sx + chestHalfW} ${shoulderCenterY}`,
-        `Q ${hipX + 12 + pose.slouch * 7} ${(hipY + shoulderCenterY) * 0.5}, ${hipX + waistHalfW} ${hipY - 3}`,
+        `Q ${hipX + 12 + pose.slouch * 7} ${(hipY + shoulderCenterY) * 0.5}, ${hipX + waistHalfW} ${hipY - 10}`,
+        `Q ${hipX} ${hipY - 5}, ${hipX - waistHalfW} ${hipY - 10}`,
         'Z',
       ].join(' ')
     );
-    const cx = sx + clamp(pose.headTurn, -1, 1) * 2.5;
-    this.blouseV.setAttribute(
-      'd',
-      `M ${(cx - 7).toFixed(1)} ${shoulderCenterY.toFixed(1)} L ${cx.toFixed(1)} ${(shoulderCenterY + 17).toFixed(1)} L ${(cx + 7).toFixed(1)} ${shoulderCenterY.toFixed(1)} Z`
-    );
-    this.collarL.setAttribute(
-      'd',
-      `M ${(cx - 8).toFixed(1)} ${(shoulderCenterY - 0.5).toFixed(1)} L ${(cx - 1).toFixed(1)} ${(shoulderCenterY + 7).toFixed(1)} L ${(cx - 5).toFixed(1)} ${(shoulderCenterY + 10).toFixed(1)} Z`
-    );
-    this.collarR.setAttribute(
-      'd',
-      `M ${(cx + 8).toFixed(1)} ${(shoulderCenterY - 0.5).toFixed(1)} L ${(cx + 1).toFixed(1)} ${(shoulderCenterY + 7).toFixed(1)} L ${(cx + 5).toFixed(1)} ${(shoulderCenterY + 10).toFixed(1)} Z`
-    );
-    this.ribbonGroup.setAttribute('transform', `translate(${cx.toFixed(1)}, ${(shoulderCenterY + 7).toFixed(1)})`);
 
-    // Slender Neck & Head
+    // Crisp White Collared Shirt + Notched Blazer Lapels
+    const vBotY = shoulderCenterY + 26;
+    this.shirtVPath.setAttribute(
+      'd',
+      `M ${(cx - 7.5).toFixed(1)} ${(shoulderCenterY - 1).toFixed(1)} L ${cx.toFixed(1)} ${vBotY.toFixed(1)} L ${(cx + 7.5).toFixed(1)} ${(shoulderCenterY - 1).toFixed(1)} Z`
+    );
+    this.shirtFoldLine.setAttribute(
+      'd',
+      `M ${cx.toFixed(1)} ${(shoulderCenterY + 14).toFixed(1)} L ${cx.toFixed(1)} ${vBotY.toFixed(1)}`
+    );
+    this.shirtCollarL.setAttribute(
+      'd',
+      `M ${(cx - 7.5).toFixed(1)} ${(shoulderCenterY - 2).toFixed(1)} L ${(cx - 1.5).toFixed(1)} ${(shoulderCenterY + 11).toFixed(1)} L ${(cx - 7).toFixed(1)} ${(shoulderCenterY + 9).toFixed(1)} Z`
+    );
+    this.shirtCollarR.setAttribute(
+      'd',
+      `M ${(cx + 7.5).toFixed(1)} ${(shoulderCenterY - 2).toFixed(1)} L ${(cx + 1.5).toFixed(1)} ${(shoulderCenterY + 11).toFixed(1)} L ${(cx + 7).toFixed(1)} ${(shoulderCenterY + 9).toFixed(1)} Z`
+    );
+    this.lapelL.setAttribute(
+      'd',
+      `M ${(cx - 8).toFixed(1)} ${(shoulderCenterY - 1).toFixed(1)} L ${(cx - 12.5).toFixed(1)} ${(shoulderCenterY + 7).toFixed(1)} L ${(cx - 10).toFixed(1)} ${(shoulderCenterY + 9).toFixed(1)} L ${(cx - 12).toFixed(1)} ${(shoulderCenterY + 14).toFixed(1)} L ${cx.toFixed(1)} ${(vBotY + 2).toFixed(1)} Z`
+    );
+    this.lapelR.setAttribute(
+      'd',
+      `M ${(cx + 8).toFixed(1)} ${(shoulderCenterY - 1).toFixed(1)} L ${(cx + 12.5).toFixed(1)} ${(shoulderCenterY + 7).toFixed(1)} L ${(cx + 10).toFixed(1)} ${(shoulderCenterY + 9).toFixed(1)} L ${(cx + 12).toFixed(1)} ${(shoulderCenterY + 14).toFixed(1)} L ${cx.toFixed(1)} ${(vBotY + 2).toFixed(1)} Z`
+    );
+
+    // Graceful Neck & Under-Chin Crescent Shadow
     const neckTopX = shoulderCenterX + pose.slouch * 9 + pose.headTilt * 0.25;
     const neckTopY = shoulderCenterY - 14 + Math.abs(pose.headTilt) * 0.08;
-    this.neckPath.setAttribute('d', taperedLimbPath(shoulderCenterX + 0.5, shoulderCenterY + 2, neckTopX, neckTopY, 4.0, 3.5));
+    this.neckPath.setAttribute('d', taperedLimbPath(shoulderCenterX + 0.5, shoulderCenterY + 2, neckTopX, neckTopY, 4.6, 4.2));
 
     const headX = neckTopX + pose.slouch * 4 + pose.headTilt * 0.25;
     const headY = neckTopY - 13.5;
-    this.neckShadow.setAttribute('cx', neckTopX.toFixed(1));
-    this.neckShadow.setAttribute('cy', (neckTopY + 1.5).toFixed(1));
+    this.neckShadow.setAttribute(
+      'd',
+      `M ${(neckTopX - 4.4).toFixed(1)} ${(neckTopY + 0.5).toFixed(1)} Q ${neckTopX.toFixed(1)} ${(neckTopY + 6.0).toFixed(1)} ${(neckTopX + 4.4).toFixed(1)} ${(neckTopY + 0.5).toFixed(1)} Z`
+    );
 
-    // Secondary Spring Physics for Flowing Anime Hair
+    // Secondary Spring Physics for Lob Hair Sway
     const headVx = (headX - this.prevHeadX) / Math.max(0.005, dt);
     const headVy = (headY - this.prevHeadY) / Math.max(0.005, dt);
     this.prevHeadX = headX;
     this.prevHeadY = headY;
-    const walkWave = walkSpeed > 0 ? Math.sin(walkPhase) * 2.2 : 0;
-    const sway = clamp(this.hairSway.step(clamp(-headVx * 0.025 + pose.headTilt * 0.18 + walkWave, -6, 6), dt), -7, 7);
-    const hairBob = clamp(this.hairBounce.step(clamp(-headVy * 0.022, -4, 4), dt), -4.5, 4.5);
+    const walkWave = walkSpeed > 0 ? Math.sin(walkPhase) * 1.8 : 0;
+    const sway = clamp(this.hairSway.step(clamp(-headVx * 0.02 + pose.headTilt * 0.16 + walkWave, -5, 5), dt), -6, 6);
+    const hairBob = clamp(this.hairBounce.step(clamp(-headVy * 0.02, -3.5, 3.5), dt), -4, 4);
 
     const headAngle = pose.headNod * 0.65 + pose.headTilt * 0.85;
     this.headGroup.setAttribute('transform', `translate(${headX.toFixed(1)}, ${headY.toFixed(1)}) rotate(${headAngle.toFixed(1)})`);
 
-    // Long flowing back hair anchored to head with gentler rotation so it drapes naturally!
-    this.longBackHairGroup.setAttribute(
+    this.lobBackHairGroup.setAttribute(
       'transform',
-      `translate(${headX.toFixed(1)}, ${headY.toFixed(1)}) rotate(${(headAngle * 0.35 + sway * 1.1).toFixed(1)}) translate(0, ${(hairBob * 0.5).toFixed(1)})`
+      `translate(${headX.toFixed(1)}, ${headY.toFixed(1)}) rotate(${(headAngle * 0.45 + sway * 0.85).toFixed(1)}) translate(0, ${(hairBob * 0.45).toFixed(1)})`
     );
 
-    // ===== LIVE2D 2.5D HEAD PARALLAX =====
+    // 2.5D Head Parallax
     const ax = clamp(pose.headTurn, -1, 1);
     const ay = clamp(pose.headNod / 18, -1, 1);
-    const px = ax * 6.8;
-    const py = ay * 4.2;
+    const px = ax * 6.4;
+    const py = ay * 4.0;
 
-    this.crownBackHair.setAttribute(
-      'transform',
-      `translate(${(-px * 0.38).toFixed(1)}, ${(-py * 0.2).toFixed(1)})`
-    );
-
-    this.earLeft.setAttribute('cx', (-17.2 - px * 0.25).toFixed(1));
-    this.earLeft.setAttribute('rx', clamp(2.8 * (1 + ax * 0.45), 0.5, 3.6).toFixed(1));
-    this.earRight.setAttribute('cx', (17.2 - px * 0.25).toFixed(1));
-    this.earRight.setAttribute('rx', clamp(2.8 * (1 - ax * 0.45), 0.5, 3.6).toFixed(1));
+    this.crownBackHair.setAttribute('transform', `translate(${(-px * 0.35).toFixed(1)}, ${(-py * 0.2).toFixed(1)})`);
+    this.earLeftGroup.setAttribute('transform', `translate(${(-px * 0.25).toFixed(1)}, 0) scale(${clamp(1 + ax * 0.35, 0.25, 1.2).toFixed(2)}, 1)`);
+    this.earRightGroup.setAttribute('transform', `translate(${(-px * 0.25).toFixed(1)}, 0) scale(${clamp(1 - ax * 0.35, 0.25, 1.2).toFixed(2)}, 1)`);
 
     const featScaleX = 1 - Math.abs(ax) * 0.13;
     this.faceFeatures.setAttribute(
       'transform',
       `translate(${px.toFixed(1)}, ${py.toFixed(1)}) scale(${featScaleX.toFixed(3)}, 1)`
     );
-
     this.frontHairGroup.setAttribute(
       'transform',
-      `translate(${(px * 0.6 + sway * 0.32).toFixed(1)}, ${(py * 0.35 + hairBob * 0.3).toFixed(1)})`
+      `translate(${(px * 0.55 + sway * 0.25).toFixed(1)}, ${(py * 0.3 + hairBob * 0.25).toFixed(1)})`
     );
-    this.sideLockL.setAttribute('transform', `rotate(${(sway * 1.3).toFixed(1)} -17 -5)`);
-    this.sideLockR.setAttribute('transform', `rotate(${(sway * 1.3).toFixed(1)} 17 -5)`);
-    this.ahoge.setAttribute('transform', `rotate(${(sway * 2.1).toFixed(1)} 0 -19)`);
 
-    // ===== ANIME EYES (LUMINOUS IRIS + BLINK + 360° ROLL) =====
+    // Almond Eye Blink & 360° Eye Roll
     const lensMode = this.routine.eyeLensMode || 'none';
-    let eyeOffsetX = pose.eyeX * 2.2;
-    let eyeOffsetY = pose.eyeY * 1.9;
+    let eyeOffsetX = pose.eyeX * 1.9;
+    let eyeOffsetY = pose.eyeY * 1.3;
 
     if (lensMode === 'roll-cw') {
       const ang = progress * Math.PI * 2 - Math.PI / 2;
-      eyeOffsetX = Math.cos(ang) * 2.3;
-      eyeOffsetY = Math.sin(ang) * 2.0;
+      eyeOffsetX = Math.cos(ang) * 2.0;
+      eyeOffsetY = Math.sin(ang) * 1.4;
     } else if (lensMode === 'roll-ccw') {
       const ang = -progress * Math.PI * 2 - Math.PI / 2;
-      eyeOffsetX = Math.cos(ang) * 2.3;
-      eyeOffsetY = Math.sin(ang) * 2.0;
+      eyeOffsetX = Math.cos(ang) * 2.0;
+      eyeOffsetY = Math.sin(ang) * 1.4;
     } else if (lensMode === 'figure8') {
       const ang = progress * Math.PI * 2;
-      eyeOffsetX = Math.sin(ang) * 2.5;
-      eyeOffsetY = Math.sin(ang * 2) * 1.7;
+      eyeOffsetX = Math.sin(ang) * 2.1;
+      eyeOffsetY = Math.sin(ang * 2) * 1.25;
     }
 
     this.lIris.setAttribute('transform', `translate(${eyeOffsetX.toFixed(2)}, ${eyeOffsetY.toFixed(2)})`);
     this.rIris.setAttribute('transform', `translate(${eyeOffsetX.toFixed(2)}, ${eyeOffsetY.toFixed(2)})`);
 
-    // Graceful anime blink: upper lash sweeps downward into gentle smile-arc
-    const topArch = lerp(-5.4, 2.2, blinkAmt);
-    const botArch = lerp(5.4, 2.2, blinkAmt * 0.72);
-    const clipD = `M-5.2 0.4 C-4.4 ${topArch.toFixed(2)} 4.4 ${topArch.toFixed(2)} 5.2 0.4 C4.4 ${botArch.toFixed(2)} -4.4 ${botArch.toFixed(2)} -5.2 0.4 Z`;
-    this.lEyeClipShape.setAttribute('d', clipD);
-    this.rEyeClipShape.setAttribute('d', clipD);
-    this.lSclera.setAttribute('d', clipD);
-    this.rSclera.setAttribute('d', clipD);
+    const topArch = lerp(-3.2, 1.4, blinkAmt);
+    const botArch = lerp(3.0, 1.4, blinkAmt * 0.72);
+    const lClipD = `M-4.6 0.2 Q0 ${topArch.toFixed(2)} 4.4 0.2 Q0 ${botArch.toFixed(2)} -4.6 0.2 Z`;
+    const rClipD = `M-4.4 0.2 Q0 ${topArch.toFixed(2)} 4.6 0.2 Q0 ${botArch.toFixed(2)} -4.4 0.2 Z`;
+    this.lEyeClipShape.setAttribute('d', lClipD);
+    this.rEyeClipShape.setAttribute('d', rClipD);
+    this.lSclera.setAttribute('d', lClipD);
+    this.rSclera.setAttribute('d', rClipD);
 
-    const lidY = lerp(-6.2, 6.0, blinkAmt);
+    const lidY = lerp(-4.2, 4.0, blinkAmt);
     this.lLidCover.setAttribute('transform', `translate(0, ${lidY.toFixed(2)})`);
     this.rLidCover.setAttribute('transform', `translate(0, ${lidY.toFixed(2)})`);
 
-    const lLashD = `M-5.8 0.2 C-4.4 ${topArch.toFixed(2)} 4.0 ${topArch.toFixed(2)} 5.4 0.2`;
-    const rLashD = `M-5.4 0.2 C-4.0 ${topArch.toFixed(2)} 4.4 ${topArch.toFixed(2)} 5.8 0.2`;
-    this.lUpperLash.setAttribute('d', lLashD);
-    this.rUpperLash.setAttribute('d', rLashD);
-    this.lLowerLash.setAttribute('opacity', (0.32 * (1 - blinkAmt)).toFixed(2));
-    this.rLowerLash.setAttribute('opacity', (0.32 * (1 - blinkAmt)).toFixed(2));
+    this.lUpperLash.setAttribute('d', `M-5.2 -0.3 Q0 ${(topArch - 0.3).toFixed(2)} 4.4 0.1`);
+    this.rUpperLash.setAttribute('d', `M-4.4 0.1 Q0 ${(topArch - 0.3).toFixed(2)} 5.2 -0.3`);
 
-    const browDy = -pose.browLift * 1.5 + blinkAmt * 0.8 - eyeOffsetY * 0.35;
+    const browDy = -pose.browLift * 1.4 + blinkAmt * 0.7 - eyeOffsetY * 0.3;
     this.lBrow.setAttribute('transform', `translate(0, ${browDy.toFixed(2)})`);
     this.rBrow.setAttribute('transform', `translate(0, ${browDy.toFixed(2)})`);
 
     if (lensMode === 'roll-cw' || lensMode === 'roll-ccw' || lensMode === 'figure8') {
       this.faceOrbitalGroup.setAttribute('opacity', 1);
       this.faceOrbitalGroup.setAttribute('transform', `translate(${headX.toFixed(1)}, ${headY.toFixed(1)})`);
-      this.faceOrbitalDot.setAttribute('cx', ((eyeOffsetX / 2.5) * 36).toFixed(1));
-      this.faceOrbitalDot.setAttribute('cy', ((eyeOffsetY / 2.1) * 36).toFixed(1));
+      this.faceOrbitalDot.setAttribute('cx', ((eyeOffsetX / 2.1) * 35).toFixed(1));
+      this.faceOrbitalDot.setAttribute('cy', ((eyeOffsetY / 1.5) * 35).toFixed(1));
     } else {
       this.faceOrbitalGroup.setAttribute('opacity', 0);
     }
 
-    // Slender Anime Arms & Hands (symmetrical shoulders when front-facing, 3/4 offset when turned)
+    // Blazer Sleeves & Delicate Hands
     const frontFactor = 1 - clamp(Math.abs(pose.headTurn) * 2.5, 0, 1);
-    const lShoulderX = shoulderCenterX - lerp(6, 12.5, frontFactor) - twistShift * 0.85;
+    const lShoulderX = shoulderCenterX - lerp(6, 13.0, frontFactor) - twistShift * 0.85;
     const lShoulderY = shoulderCenterY + 5;
-    const rShoulderX = shoulderCenterX + lerp(4.5, 12.5, frontFactor) + twistShift * 0.85;
+    const rShoulderX = shoulderCenterX + lerp(4.5, 13.0, frontFactor) + twistShift * 0.85;
     const rShoulderY = shoulderCenterY + 5.5;
 
     const lUpperDeg = lerp(pose.lUpperArm, -10, frontFactor * (this.routine.camera === 'face' ? 1 : 0));
@@ -928,14 +831,14 @@ export class SvgErgoAnimator {
 
     const lElbow = limbEnd(lShoulderX, lShoulderY, lUpperDeg, 36);
     const lWrist = limbEnd(lElbow.x, lElbow.y, lForeDeg, 32);
-    const lMidForearm = limbEnd(lElbow.x, lElbow.y, lForeDeg, 12);
+    const lSleeveEnd = limbEnd(lElbow.x, lElbow.y, lForeDeg, 22);
     this.lSleevePath.setAttribute(
       'd',
-      taperedLimbPath(lShoulderX, lShoulderY, lElbow.x, lElbow.y, 5.8, 4.7) +
+      taperedLimbPath(lShoulderX, lShoulderY, lElbow.x, lElbow.y, 6.2, 5.0) +
         ' ' +
-        taperedLimbPath(lElbow.x, lElbow.y, lMidForearm.x, lMidForearm.y, 4.7, 4.2)
+        taperedLimbPath(lElbow.x, lElbow.y, lSleeveEnd.x, lSleeveEnd.y, 5.0, 4.4)
     );
-    this.lForearmPath.setAttribute('d', taperedLimbPath(lMidForearm.x, lMidForearm.y, lWrist.x, lWrist.y, 3.8, 3.0));
+    this.lForearmPath.setAttribute('d', taperedLimbPath(lSleeveEnd.x, lSleeveEnd.y, lWrist.x, lWrist.y, 3.6, 3.0));
     this.lHandGroup.setAttribute(
       'transform',
       `translate(${lWrist.x.toFixed(1)}, ${lWrist.y.toFixed(1)}) rotate(${(-lForeDeg + pose.wristAngle).toFixed(1)})`
@@ -943,14 +846,14 @@ export class SvgErgoAnimator {
 
     const rElbow = limbEnd(rShoulderX, rShoulderY, rUpperDeg, 36);
     const rWrist = limbEnd(rElbow.x, rElbow.y, rForeDeg, 32);
-    const rMidForearm = limbEnd(rElbow.x, rElbow.y, rForeDeg, 12);
+    const rSleeveEnd = limbEnd(rElbow.x, rElbow.y, rForeDeg, 22);
     this.rSleevePath.setAttribute(
       'd',
-      taperedLimbPath(rShoulderX, rShoulderY, rElbow.x, rElbow.y, 6.0, 4.8) +
+      taperedLimbPath(rShoulderX, rShoulderY, rElbow.x, rElbow.y, 6.4, 5.1) +
         ' ' +
-        taperedLimbPath(rElbow.x, rElbow.y, rMidForearm.x, rMidForearm.y, 4.8, 4.3)
+        taperedLimbPath(rElbow.x, rElbow.y, rSleeveEnd.x, rSleeveEnd.y, 5.1, 4.5)
     );
-    this.rForearmPath.setAttribute('d', taperedLimbPath(rMidForearm.x, rMidForearm.y, rWrist.x, rWrist.y, 3.9, 3.1));
+    this.rForearmPath.setAttribute('d', taperedLimbPath(rSleeveEnd.x, rSleeveEnd.y, rWrist.x, rWrist.y, 3.7, 3.1));
     this.rHandGroup.setAttribute(
       'transform',
       `translate(${rWrist.x.toFixed(1)}, ${rWrist.y.toFixed(1)}) rotate(${(-rForeDeg + pose.wristAngle).toFixed(1)})`
