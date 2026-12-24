@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <rect width="880" height="420" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="440" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">DeskWell Native Tray Architecture &amp; Data Flow</text>
+
+  <!-- CLI Layer -->
+  <rect x="32" y="64" width="170" height="110" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="117" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#4F46E5">CLI Launcher</text>
+  <text x="117" y="108" text-anchor="middle" font-size="11" fill="#334155">bin/deskwell.mjs</text>
+  <text x="117" y="126" text-anchor="middle" font-size="10" fill="#64748B">start | stop | status</text>
+  <text x="117" y="142" text-anchor="middle" font-size="10" fill="#64748B">--tray-only | --foreground</text>
+  <text x="117" y="158" text-anchor="middle" font-size="10" fill="#64748B">Auto-installs Electron</text>
+
+  <!-- Electron Main Process -->
+  <rect x="248" y="58" width="248" height="295" rx="14" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5" />
+  <text x="372" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730A3">Electron Main Process</text>
+  <text x="372" y="98" text-anchor="middle" font-size="10" fill="#4338CA">electron/main.mjs (Node.js)</text>
+
+  <rect x="266" y="112" width="212" height="62" rx="9" fill="#FFFFFF" stroke="#C7D2FE" />
+  <text x="372" y="132" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">ReminderScheduler</text>
+  <text x="372" y="148" text-anchor="middle" font-size="10" fill="#64748B">src/scheduler.mjs · 1s tick loop</text>
+  <text x="372" y="162" text-anchor="middle" font-size="9.5" fill="#64748B">Water · Eyes · Stretch · 1h Walk</text>
+
+  <rect x="266" y="186" width="212" height="62" rx="9" fill="#FFFFFF" stroke="#C7D2FE" />
+  <text x="372" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">Store (~/.deskwell/)</text>
+  <text x="372" y="222" text-anchor="middle" font-size="10" fill="#64748B">src/store.mjs</text>
+  <text x="372" y="236" text-anchor="middle" font-size="9.5" fill="#64748B">config.json · stats.json · deskwell.pid</text>
+
+  <rect x="266" y="260" width="212" height="76" rx="9" fill="#FFFFFF" stroke="#C7D2FE" />
+  <text x="372" y="280" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">Native OS Integration</text>
+  <text x="372" y="296" text-anchor="middle" font-size="10" fill="#64748B">Tray + Menu Bar Title (tray-icon.mjs)</text>
+  <text x="372" y="311" text-anchor="middle" font-size="10" fill="#64748B">Electron Notification + Auto-Open</text>
+  <text x="372" y="325" text-anchor="middle" font-size="9.5" fill="#64748B">app.dock.hide() + 600ms blur guard</text>
+
+  <!-- Preload Bridge -->
+  <rect x="536" y="148" width="118" height="106" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5" />
+  <text x="595" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">IPC Bridge</text>
+  <text x="595" y="190" text-anchor="middle" font-size="10" fill="#047857">preload.cjs</text>
+  <text x="595" y="208" text-anchor="middle" font-size="9.5" fill="#065F46">contextBridge</text>
+  <text x="595" y="223" text-anchor="middle" font-size="9.5" fill="#065F46">window.deskwell</text>
+  <text x="595" y="238" text-anchor="middle" font-size="9" fill="#047857">contextIsolation: true</text>
+
+  <!-- Renderer Process -->
+  <rect x="692" y="58" width="160" height="295" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="772" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Renderer Popover</text>
+  <text x="772" y="98" text-anchor="middle" font-size="10" fill="#64748B">420×650 file:// UI</text>
+
+  <rect x="706" y="112" width="132" height="54" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="772" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">app.js + audio.js</text>
+  <text x="772" y="148" text-anchor="middle" font-size="9.5" fill="#64748B">State, Library, Settings</text>
+  <text x="772" y="160" text-anchor="middle" font-size="9.5" fill="#64748B">Web Audio Chimes</text>
+
+  <rect x="706" y="178" width="132" height="72" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="772" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">svg-animator.js</text>
+  <text x="772" y="214" text-anchor="middle" font-size="9.5" fill="#64748B">2.5D Anime Rig (60fps)</text>
+  <text x="772" y="228" text-anchor="middle" font-size="9.5" fill="#64748B">Spring Hair &amp; Skirt</text>
+  <text x="772" y="242" text-anchor="middle" font-size="9.5" fill="#64748B">Close/Upper/Full Cam</text>
+
+  <rect x="706" y="262" width="132" height="74" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="772" y="282" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">exercises.js</text>
+  <text x="772" y="298" text-anchor="middle" font-size="9.5" fill="#64748B">66 Exercises</text>
+  <text x="772" y="312" text-anchor="middle" font-size="9.5" fill="#64748B">8 Categories</text>
+  <text x="772" y="326" text-anchor="middle" font-size="9.5" fill="#64748B">Keyframe Poses</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+  <line x1="202" y1="118" x2="244" y2="118" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="496" y1="186" x2="532" y2="186" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="532" y1="214" x2="496" y2="214" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="654" y1="186" x2="688" y2="186" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="688" y1="214" x2="654" y2="214" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <text x="440" y="392" text-anchor="middle" font-size="10.5" fill="#64748B">Zero external HTTP server · Zero build step · 100% local state &amp; IPC communication</text>
+</svg>

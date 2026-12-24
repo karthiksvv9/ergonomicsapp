@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" width="260" height="280">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEBE0" />
+      <stop offset="100%" stop-color="#FAD4C0" />
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E2640" />
+      <stop offset="100%" stop-color="#1D172B" />
+    </linearGradient>
+    <linearGradient id="cardiganGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+    <linearGradient id="irisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181336" />
+      <stop offset="45%" stop-color="#4F46E5" />
+      <stop offset="92%" stop-color="#A5F3FC" />
+    </linearGradient>
+    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF7E8B" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FF7E8B" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="lEyeClip">
+      <path d="M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z" />
+    </clipPath>
+    <clipPath id="rEyeClip">
+      <path d="M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z" />
+    </clipPath>
+  </defs>
+
+  <rect width="260" height="280" rx="16" fill="#EEF2F6" />
+  <ellipse cx="130" cy="135" rx="115" ry="110" fill="url(#bgGlow)" />
+
+  <!-- Ground shadow -->
+  <ellipse cx="130" cy="252" rx="46" ry="4" fill="#0F172A" opacity="0.08" />
+
+  <!-- Long Flowing Back Hair -->
+  <g transform="translate(130, 74)">
+    <path d="M-22 -8 C-28 18, -30 48, -23 64 C-16 61, -13 54, -10 56 C-4 64, 4 64, 10 56 C13 54, 16 61, 23 64 C30 48, 28 18, 22 -8 C20 -24, -20 -24, -22 -8 Z" fill="url(#hairGrad)" />
+  </g>
+
+  <!-- Left & Right Arms (standing neutral) -->
+  <path d="M111 108 L104 143 L110 154 L120 144 L122 108 Z" fill="#4F46E5" opacity="0.82" />
+  <path d="M107 148 L105 170 L111 170 L114 148 Z" fill="#FAD4C0" />
+  <ellipse cx="108" cy="173" rx="3.5" ry="4.4" fill="#FAD4C0" />
+
+  <path d="M149 108 L156 143 L150 154 L140 144 L138 108 Z" fill="#4F46E5" />
+  <path d="M153 148 L155 170 L149 170 L146 148 Z" fill="url(#skinGrad)" />
+  <ellipse cx="152" cy="173" rx="3.6" ry="4.5" fill="#FFE7DA" />
+
+  <!-- Legs, Socks & Loafers -->
+  <rect x="118" y="160" width="9" height="72" rx="4" fill="#F7D2BD" />
+  <rect x="133" y="160" width="9" height="72" rx="4" fill="url(#skinGrad)" />
+  <rect x="119" y="230" width="7.5" height="16" rx="2" fill="#E2E8F0" />
+  <rect x="133.5" y="230" width="7.5" height="16" rx="2" fill="#FFFFFF" />
+  <path d="M116 246 C116 243 124 242 129 246 L134 248.5 C135.5 249.5 134.5 251.5 131.5 251.5 L116 251.5 Z" fill="#272033" />
+  <path d="M131 246 C131 243 139 242 144 246 L149.5 248.5 C151 249.5 150 251.5 147 251.5 L131 251.5 Z" fill="#352C44" />
+
+  <!-- Pleated Skirt -->
+  <path d="M119.5 155 L140.5 155 Q148 168 149 184 Q130 187 111 184 Q112 168 119.5 155 Z" fill="#282B42" />
+  <path d="M125 158 L122 184 M132 158 L135 184" stroke="#191B2C" stroke-width="1.2" opacity="0.65" />
+  <path d="M111.5 181.5 Q130 184.5 148.5 181.5" fill="none" stroke="#4F46E5" stroke-width="1.4" opacity="0.65" />
+
+  <!-- Cardigan + Blouse Collar + Ribbon -->
+  <path d="M119.5 157 Q117 130 116.5 103 Q130 100 143.5 103 Q143 130 140.5 157 Z" fill="url(#cardiganGrad)" />
+  <path d="M123 103 L130 120 L137 103 Z" fill="#FFFFFF" />
+  <path d="M122 102.5 L129 110 L125 113 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.7" />
+  <path d="M138 102.5 L131 110 L135 113 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.7" />
+  <g transform="translate(130, 110)">
+    <path d="M-1.5 1 L-7 -2 L-6 4 Z M1.5 1 L7 -2 L6 4 Z" fill="#4F46E5" />
+    <path d="M-1.5 2 L-4 10 L-1 9.5 Z M1.5 2 L4 10 L1 9.5 Z" fill="#4F46E5" opacity="0.85" />
+    <circle cx="0" cy="1.5" r="2" fill="#FFFFFF" opacity="0.85" />
+  </g>
+
+  <!-- Neck & Chin Shadow -->
+  <rect x="126.2" y="88" width="7.6" height="17" rx="3.5" fill="#FAD4C0" />
+  <ellipse cx="130" cy="90.5" rx="4.2" ry="2.5" fill="#E2AC91" opacity="0.55" />
+
+  <!-- 2.5D Head -->
+  <g transform="translate(130, 74)">
+    <path d="M-20.5 -4 C-22 -22, 22 -22, 20.5 -4 C20 6, 17 15, 13 18 C6 20, -6 20, -13 18 C-17 15, -20 6, -20.5 -4 Z" fill="url(#hairGrad)" />
+    <ellipse cx="-17.2" cy="3.5" rx="2.8" ry="4.5" fill="#FAD4C0" />
+    <ellipse cx="17.2" cy="3.5" rx="2.8" ry="4.5" fill="#FAD4C0" />
+    <path d="M-17.2 -6 C-17.8 5.5, -13.5 15.5, -5.2 20.5 Q0 23.0 5.2 20.5 C13.5 15.5, 17.8 5.5, 17.2 -6 C17.2 -20, -17.2 -20, -17.2 -6 Z" fill="url(#skinGrad)" />
+
+    <ellipse cx="-10.2" cy="8.2" rx="4.8" ry="2.6" fill="url(#blushGrad)" />
+    <ellipse cx="10.2" cy="8.2" rx="4.8" ry="2.6" fill="url(#blushGrad)" />
+
+    <!-- Eyes -->
+    <g transform="translate(-7.6, 2.2)">
+      <path d="M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z" fill="#FFFFFF" />
+      <g clip-path="url(#lEyeClip)">
+        <ellipse cx="0" cy="0.4" rx="3.7" ry="4.5" fill="url(#irisGrad)" />
+        <ellipse cx="0" cy="0.2" rx="1.7" ry="2.0" fill="#120D24" />
+        <ellipse cx="0" cy="3.2" rx="2.3" ry="1.1" fill="#FFFFFF" opacity="0.32" />
+        <circle cx="-1.4" cy="-1.6" r="1.35" fill="#FFFFFF" />
+        <circle cx="1.5" cy="1.8" r="0.65" fill="#FFFFFF" opacity="0.9" />
+      </g>
+      <path d="M-5.8 0.2 C-4.4 -5.8 4.0 -6.0 5.4 0.2" fill="none" stroke="#201930" stroke-width="1.85" stroke-linecap="round" />
+      <path d="M-3.0 4.4 Q0 5.0 3.0 4.3" fill="none" stroke="#8D6E7A" stroke-width="0.55" opacity="0.32" />
+    </g>
+
+    <g transform="translate(7.6, 2.2)">
+      <path d="M-5.2 0.4 C-4.4 -5.4 4.4 -5.4 5.2 0.4 C4.4 5.4 -4.4 5.4 -5.2 0.4 Z" fill="#FFFFFF" />
+      <g clip-path="url(#rEyeClip)">
+        <ellipse cx="0" cy="0.4" rx="3.7" ry="4.5" fill="url(#irisGrad)" />
+        <ellipse cx="0" cy="0.2" rx="1.7" ry="2.0" fill="#120D24" />
+        <ellipse cx="0" cy="3.2" rx="2.3" ry="1.1" fill="#FFFFFF" opacity="0.32" />
+        <circle cx="-1.4" cy="-1.6" r="1.35" fill="#FFFFFF" />
+        <circle cx="1.5" cy="1.8" r="0.65" fill="#FFFFFF" opacity="0.9" />
+      </g>
+      <path d="M-5.4 0.2 C-4.0 -6.0 4.4 -5.8 5.8 0.2" fill="none" stroke="#201930" stroke-width="1.85" stroke-linecap="round" />
+      <path d="M-3.0 4.3 Q0 5.0 3.0 4.4" fill="none" stroke="#8D6E7A" stroke-width="0.55" opacity="0.32" />
+    </g>
+
+    <path d="M-11.5 -5.8 Q-7.5 -7.5 -3.6 -5.8" fill="none" stroke="#3A304D" stroke-width="0.95" stroke-linecap="round" />
+    <path d="M3.6 -5.8 Q7.5 -7.5 11.5 -5.8" fill="none" stroke="#3A304D" stroke-width="0.95" stroke-linecap="round" />
+    <path d="M-0.3 8.8 L0.4 9.8" fill="none" stroke="#D49880" stroke-width="0.9" stroke-linecap="round" />
+    <path d="M-3.0 14.8 Q0 17.0 3.0 14.8" fill="none" stroke="#C86D6D" stroke-width="1.25" stroke-linecap="round" />
+
+    <!-- Front Bangs + Halo + Hime Side Locks + Clip -->
+    <path d="M-20.2 -3 C-21.2 -21.5, 21.2 -21.5, 20.2 -3 C18.5 -5.8, 16.2 -7.2, 13.8 -3.2 C12.0 -7.0, 9.6 -7.6, 7.2 -3.6 C5.4 -7.0, 3.0 -7.6, 0.6 -2.6 C-1.4 -7.0, -4.0 -7.6, -6.4 -3.4 C-8.8 -7.0, -11.4 -7.0, -13.8 -3.0 C-16.0 -6.6, -18.2 -5.5, -20.2 -3 Z" fill="url(#hairGrad)" />
+    <path d="M-11.5 -12.8 Q-6 -14.8 -1.5 -13.2 M3.5 -13.2 Q8 -14.5 12 -12.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M0 -19.5 Q3 -25.5 8 -23 Q4 -21.5 1.5 -19.5" fill="none" stroke="#2B233B" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M-19.5 -7 C-21.5 4, -20.0 17, -14.5 27.5 C-13.2 20, -14.5 10, -15.5 -4 Z" fill="url(#hairGrad)" />
+    <path d="M19.5 -7 C21.5 4, 20.0 17, 14.5 27.5 C13.2 20, 14.5 10, 15.5 -4 Z" fill="url(#hairGrad)" />
+    <rect x="11.5" y="-9.5" width="5.5" height="2.0" rx="1" transform="rotate(24 14 -8.5)" fill="#4F46E5" />
+  </g>
+</svg>

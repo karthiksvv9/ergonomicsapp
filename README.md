@@ -13,34 +13,34 @@ If you spend eight hours a day staring at a bright monitor, you already know how
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="docs/images/coach-walk.png" alt="DeskWell 1-Hour Brisk Office Walk animation in macOS menu bar tray popover" width="260" /><br />
+      <img src="assets/screenshots/coach-walk.png" alt="DeskWell 1-Hour Brisk Office Walk animation in macOS menu bar tray popover" width="260" /><br />
       <strong>Hourly Walk &amp; Stand-Up Break</strong><br />
       <sub>Full-body walking stride &amp; break banner</sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/images/coach-eye-roll.png" alt="DeskWell close-up 360 degree clockwise eye roll animation for digital eye strain" width="260" /><br />
+      <img src="assets/screenshots/coach-eye-roll.png" alt="DeskWell close-up 360 degree clockwise eye roll animation for digital eye strain" width="260" /><br />
       <strong>Close-Up 360° Eye Rolls</strong><br />
       <sub>Automatic face zoom for eye muscle relief</sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/images/coach-blink.png" alt="DeskWell conscious slow blinking animation to prevent dry eyes at computer" width="260" /><br />
+      <img src="assets/screenshots/coach-blink.png" alt="DeskWell conscious slow blinking animation to prevent dry eyes at computer" width="260" /><br />
       <strong>Conscious Slow Blinking</strong><br />
       <sub>Tear-film refresh for dry screen eyes</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="docs/images/coach-water.png" alt="DeskWell hydration water drinking reminder with animated character at desk" width="260" /><br />
+      <img src="assets/screenshots/coach-water.png" alt="DeskWell hydration water drinking reminder with animated character at desk" width="260" /><br />
       <strong>Hydration Reminder</strong><br />
       <sub>Waist-up desk framing &amp; daily water goal</sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/images/library-66.png" alt="DeskWell searchable library of 66 office ergonomics and desk stretch exercises" width="260" /><br />
+      <img src="assets/screenshots/library-66.png" alt="DeskWell searchable library of 66 office ergonomics and desk stretch exercises" width="260" /><br />
       <strong>All 66 Exercises Library</strong><br />
       <sub>Instant search &amp; category filtering</sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/images/settings.png" alt="DeskWell settings for custom company name, user greeting, brand accent color, and intervals" width="260" /><br />
+      <img src="assets/screenshots/settings.png" alt="DeskWell settings for custom company name, user greeting, brand accent color, and intervals" width="260" /><br />
       <strong>Company &amp; Personal Settings</strong><br />
       <sub>Custom name, company, brand color &amp; cadence</sub>
     </td>
@@ -236,10 +236,17 @@ Releases tight hip flexors and glutes caused by prolonged sitting.
 
 ---
 
-## Project Architecture
+## Project Architecture & Developer Handoff
+
+Want to fork DeskWell, swap the 2.5D anime coach SVG, add custom exercises, or package installers for your team? Read the complete technical walkthrough in **[`HANDOFF.md`](HANDOFF.md)** — including the methodology, IPC contract, 2.5D SVG coordinate/spring math, and step-by-step modification recipes.
+
+<p align="center">
+  <img src="assets/svg/architecture-diagram.svg" alt="DeskWell Electron main process, IPC bridge, scheduler, and 2.5D SVG animator architecture" width="760" />
+</p>
 
 DeskWell is intentionally simple to read, hack on, and customize—with only Electron as a dependency and zero bundlers or build steps:
 
+- `assets/` — Reference SVG artwork (`assets/svg/anime-coach-reference.svg`, `deskwell-tray-icon.svg`, `architecture-diagram.svg`) and UI screenshots (`assets/screenshots/`).
 - `bin/deskwell.mjs` & `deskwell` — Single-command CLI launcher (`start`, `stop`, `status`, `--tray-only`, `--foreground`).
 - `electron/main.mjs` — Native `Tray`, frameless popover positioning, macOS menu bar countdown title, single-instance lock, and Electron `Notification` dispatch.
 - `electron/preload.cjs` — Secure `contextBridge` IPC API (`window.deskwell`) with `contextIsolation: true`.
