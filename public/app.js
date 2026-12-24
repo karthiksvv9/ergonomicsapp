@@ -28,6 +28,7 @@ const els = {
   greetingSub: document.getElementById('greetingSub'),
   summaryWater: document.getElementById('summaryWater'),
   summaryEye: document.getElementById('summaryEye'),
+  summaryStand: document.getElementById('summaryStand'),
   summaryStretch: document.getElementById('summaryStretch'),
   summaryWalk: document.getElementById('summaryWalk'),
 
@@ -61,6 +62,8 @@ const els = {
   waterProgressFill: document.getElementById('waterProgressFill'),
   eyeCountdown: document.getElementById('eyeCountdown'),
   eyeProgressFill: document.getElementById('eyeProgressFill'),
+  standCountdown: document.getElementById('standCountdown'),
+  standProgressFill: document.getElementById('standProgressFill'),
   stretchCountdown: document.getElementById('stretchCountdown'),
   stretchProgressFill: document.getElementById('stretchProgressFill'),
   walkCountdown: document.getElementById('walkCountdown'),
@@ -76,6 +79,7 @@ const els = {
   colorSwatches: document.getElementById('colorSwatches'),
   inputWaterMin: document.getElementById('inputWaterMin'),
   inputEyeMin: document.getElementById('inputEyeMin'),
+  inputStandMin: document.getElementById('inputStandMin'),
   inputStretchMin: document.getElementById('inputStretchMin'),
   inputWalkMin: document.getElementById('inputWalkMin'),
   inputWaterGoal: document.getElementById('inputWaterGoal'),
@@ -263,6 +267,7 @@ function renderState(state) {
 
   els.summaryWater.textContent = `${stats.waterCount}/${config.dailyWaterGoal}`;
   els.summaryEye.textContent = String(stats.eyeBreaks);
+  els.summaryStand.textContent = String(stats.standsCompleted || 0);
   els.summaryStretch.textContent = String(stats.stretchesCompleted);
   els.summaryWalk.textContent = String(stats.walksCompleted || 0);
 
@@ -276,9 +281,11 @@ function renderState(state) {
         ? 'Water'
         : activeReminder.type === 'eye'
           ? 'Eyes'
-          : activeReminder.type === 'walk'
-            ? '1h Walk'
-            : 'Stretch';
+          : activeReminder.type === 'stand'
+            ? 'Stand Desk'
+            : activeReminder.type === 'walk'
+              ? '1h Walk'
+              : 'Stretch';
     els.bannerTitle.textContent = activeReminder.title;
     els.bannerMessage.textContent = activeReminder.message;
   } else {
@@ -301,22 +308,26 @@ function updateLiveCountdowns() {
 
   const wRem = getRem(timers.water);
   const eRem = getRem(timers.eye);
+  const dRem = getRem(timers.stand);
   const sRem = getRem(timers.stretch);
   const kRem = getRem(timers.walk);
 
   els.waterCountdown.textContent = formatMs(wRem);
   els.eyeCountdown.textContent = formatMs(eRem);
+  els.standCountdown.textContent = formatMs(dRem);
   els.stretchCountdown.textContent = formatMs(sRem);
   els.walkCountdown.textContent = formatMs(kRem);
 
   const eyePct = Math.min(100, Math.max(0, Math.round((1 - eRem / Math.max(1, timers.eye.intervalMs)) * 100)));
+  const standPct = Math.min(100, Math.max(0, Math.round((1 - dRem / Math.max(1, timers.stand?.intervalMs || 1200000)) * 100)));
   const stretchPct = Math.min(100, Math.max(0, Math.round((1 - sRem / Math.max(1, timers.stretch.intervalMs)) * 100)));
   const walkPct = Math.min(100, Math.max(0, Math.round((1 - kRem / Math.max(1, timers.walk?.intervalMs || 3600000)) * 100)));
   els.eyeProgressFill.style.width = `${eyePct}%`;
+  els.standProgressFill.style.width = `${standPct}%`;
   els.stretchProgressFill.style.width = `${stretchPct}%`;
   els.walkProgressFill.style.width = `${walkPct}%`;
 
-  const nextMin = Math.max(1, Math.ceil(Math.min(wRem, eRem, sRem, kRem) / 60_000));
+  const nextMin = Math.max(1, Math.ceil(Math.min(wRem, eRem, dRem, sRem, kRem) / 60_000));
   els.greetingSub.textContent = config.paused
     ? 'Reminders paused · click Play to resume'
     : `Next break in ~${nextMin}m · ${EXERCISES.length} guided exercises`;
@@ -332,6 +343,7 @@ function openSettingsView() {
   syncSwatchSelection(c.accentColor);
   els.inputWaterMin.value = c.waterIntervalMin;
   els.inputEyeMin.value = c.eyeIntervalMin;
+  els.inputStandMin.value = c.standIntervalMin || 20;
   els.inputStretchMin.value = c.stretchIntervalMin;
   els.inputWalkMin.value = c.walkIntervalMin || 60;
   els.inputWaterGoal.value = c.dailyWaterGoal;
@@ -388,6 +400,7 @@ function bindEvents() {
     presetBtn.addEventListener('click', () => {
       els.inputWaterMin.value = presetBtn.dataset.water;
       els.inputEyeMin.value = presetBtn.dataset.eye;
+      els.inputStandMin.value = presetBtn.dataset.stand;
       els.inputStretchMin.value = presetBtn.dataset.stretch;
       els.inputWalkMin.value = presetBtn.dataset.walk;
     });
@@ -416,6 +429,7 @@ function bindEvents() {
       accentColor: els.inputAccentColor.value.toUpperCase(),
       waterIntervalMin: Number(els.inputWaterMin.value),
       eyeIntervalMin: Number(els.inputEyeMin.value),
+      standIntervalMin: Number(els.inputStandMin.value),
       stretchIntervalMin: Number(els.inputStretchMin.value),
       walkIntervalMin: Number(els.inputWalkMin.value),
       dailyWaterGoal: Number(els.inputWaterGoal.value),

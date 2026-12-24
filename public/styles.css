@@ -583,18 +583,18 @@ body {
   margin-top: 1px;
 }
 
-/* 4-Tile Timer Strip */
+/* 5-Tile Timer Strip */
 .timer-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .timer-tile {
-  padding: 8px 8px 7px;
+  padding: 7px 7px 6px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .tile-top {
@@ -605,21 +605,21 @@ body {
 }
 
 .timer-kicker {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 650;
   color: var(--accent);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .tile-stat {
-  font-size: 9.5px;
+  font-size: 9px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .countdown {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
@@ -639,27 +639,25 @@ body {
 
 .tile-actions {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   margin-top: 2px;
 }
 
 .tile-btn {
   flex: 1;
-  height: 22px;
+  height: 21px;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 550;
   cursor: pointer;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text);
-}
-
-.tile-btn:hover {
-  background: var(--surface-muted);
+  padding: 0 3px;
 }
 
 .tile-btn.accent {
+  flex: 0 0 23px;
   background: var(--accent-soft);
   color: var(--accent);
   border-color: var(--accent-border);
@@ -825,6 +823,10 @@ body {
 
 .five-col {
   grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.six-col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .field {

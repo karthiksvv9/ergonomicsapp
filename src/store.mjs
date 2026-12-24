@@ -9,6 +9,7 @@ export const DEFAULT_CONFIG = {
   theme: 'light',
   waterIntervalMin: 30,
   eyeIntervalMin: 20,
+  standIntervalMin: 20,
   stretchIntervalMin: 45,
   walkIntervalMin: 60,
   dailyWaterGoal: 8,
@@ -23,6 +24,7 @@ export function createDefaultStats(dateStr = getTodayKey()) {
     date: dateStr,
     waterCount: 0,
     eyeBreaks: 0,
+    standsCompleted: 0,
     stretchesCompleted: 0,
     walksCompleted: 0,
   };
@@ -66,6 +68,7 @@ export function sanitizeConfig(input, base = DEFAULT_CONFIG) {
     theme,
     waterIntervalMin: clampInt(merged.waterIntervalMin, 1, 240, base.waterIntervalMin),
     eyeIntervalMin: clampInt(merged.eyeIntervalMin, 1, 240, base.eyeIntervalMin),
+    standIntervalMin: clampInt(merged.standIntervalMin, 1, 240, base.standIntervalMin),
     stretchIntervalMin: clampInt(merged.stretchIntervalMin, 1, 240, base.stretchIntervalMin),
     walkIntervalMin: clampInt(merged.walkIntervalMin, 1, 240, base.walkIntervalMin),
     dailyWaterGoal: clampInt(merged.dailyWaterGoal, 1, 24, base.dailyWaterGoal),
@@ -127,6 +130,7 @@ export class Store {
           date: today,
           waterCount: clampInt(parsed.waterCount, 0, 200, 0),
           eyeBreaks: clampInt(parsed.eyeBreaks, 0, 200, 0),
+          standsCompleted: clampInt(parsed.standsCompleted, 0, 200, 0),
           stretchesCompleted: clampInt(parsed.stretchesCompleted, 0, 200, 0),
           walksCompleted: clampInt(parsed.walksCompleted, 0, 200, 0),
         };
@@ -146,6 +150,7 @@ export class Store {
       date: today,
       waterCount: clampInt(stats?.waterCount, 0, 200, 0),
       eyeBreaks: clampInt(stats?.eyeBreaks, 0, 200, 0),
+      standsCompleted: clampInt(stats?.standsCompleted, 0, 200, 0),
       stretchesCompleted: clampInt(stats?.stretchesCompleted, 0, 200, 0),
       walksCompleted: clampInt(stats?.walksCompleted, 0, 200, 0),
     };

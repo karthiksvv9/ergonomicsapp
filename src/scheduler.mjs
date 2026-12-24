@@ -4,11 +4,12 @@ import {
   EXERCISES,
   WATER_ROTATION,
   EYE_ROTATION,
+  STAND_ROTATION,
   WALK_ROTATION,
   STRETCH_ROTATION,
 } from '../public/exercises.js';
 
-const TYPES = ['water', 'eye', 'stretch', 'walk'];
+const TYPES = ['water', 'eye', 'stand', 'stretch', 'walk'];
 
 export class ReminderScheduler extends EventEmitter {
   constructor({ store, notifier, openBrowser, getBaseUrl, nowFn = () => Date.now() }) {
@@ -21,7 +22,7 @@ export class ReminderScheduler extends EventEmitter {
 
     this.config = this.store.loadConfig();
     this.stats = this.store.loadStats();
-    this.indices = { water: 0, eye: 0, stretch: 0, walk: 0 };
+    this.indices = { water: 0, eye: 0, stand: 0, stretch: 0, walk: 0 };
     this.activeReminder = null;
     this.tickTimer = null;
 
@@ -54,6 +55,7 @@ export class ReminderScheduler extends EventEmitter {
   intervalMsFor(type) {
     if (type === 'water') return this.config.waterIntervalMin * 60_000;
     if (type === 'eye') return this.config.eyeIntervalMin * 60_000;
+    if (type === 'stand') return this.config.standIntervalMin * 60_000;
     if (type === 'walk') return this.config.walkIntervalMin * 60_000;
     return this.config.stretchIntervalMin * 60_000;
   }
@@ -65,6 +67,7 @@ export class ReminderScheduler extends EventEmitter {
         date: today,
         waterCount: 0,
         eyeBreaks: 0,
+        standsCompleted: 0,
         stretchesCompleted: 0,
         walksCompleted: 0,
       };
@@ -93,6 +96,7 @@ export class ReminderScheduler extends EventEmitter {
     const pools = {
       water: WATER_ROTATION,
       eye: EYE_ROTATION,
+      stand: STAND_ROTATION,
       walk: WALK_ROTATION,
       stretch: STRETCH_ROTATION,
     };
@@ -130,6 +134,19 @@ export class ReminderScheduler extends EventEmitter {
         title: `${exercise.title}, ${name}`,
         subtitle: company,
         message: 'Rest screen strain — follow the live eye blink/roll/distance guide.',
+        durationSec: exercise.durationSec,
+        createdAt: this.now(),
+      };
+    }
+
+    if (validType === 'stand') {
+      return {
+        id: `${validType}-${this.now()}`,
+        type: 'stand',
+        routineId,
+        title: `Stand up & raise desk, ${name}`,
+        subtitle: company,
+        message: 'Raise your adjustable desk height to standing elbow level and stand tall.',
         durationSec: exercise.durationSec,
         createdAt: this.now(),
       };
@@ -201,6 +218,8 @@ export class ReminderScheduler extends EventEmitter {
       this.stats.waterCount += 1;
     } else if (validType === 'eye') {
       this.stats.eyeBreaks += 1;
+    } else if (validType === 'stand') {
+      this.stats.standsCompleted += 1;
     } else if (validType === 'walk') {
       this.stats.walksCompleted += 1;
     } else {
@@ -269,6 +288,7 @@ export class ReminderScheduler extends EventEmitter {
     const mapping = [
       ['water', 'waterIntervalMin'],
       ['eye', 'eyeIntervalMin'],
+      ['stand', 'standIntervalMin'],
       ['stretch', 'stretchIntervalMin'],
       ['walk', 'walkIntervalMin'],
     ];
@@ -318,6 +338,11 @@ export class ReminderScheduler extends EventEmitter {
           remainingMs: this.getRemainingMs('eye', nowMs),
           intervalMs: this.intervalMsFor('eye'),
           dueAt: this.config.paused ? null : this.timers.eye.dueAt,
+        },
+        stand: {
+          remainingMs: this.getRemainingMs('stand', nowMs),
+          intervalMs: this.intervalMsFor('stand'),
+          dueAt: this.config.paused ? null : this.timers.stand.dueAt,
         },
         stretch: {
           remainingMs: this.getRemainingMs('stretch', nowMs),

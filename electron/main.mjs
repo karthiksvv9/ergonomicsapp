@@ -100,6 +100,7 @@ function updateTrayReadout() {
   const nextMs = Math.min(
     timers.water.remainingMs,
     timers.eye.remainingMs,
+    timers.stand.remainingMs,
     timers.stretch.remainingMs,
     timers.walk.remainingMs
   );
@@ -135,7 +136,14 @@ function buildTrayMenu() {
       },
     },
     {
-      label: 'Practice: Stand Up & Walk (1h)',
+      label: 'Practice: Stand Up & Raise Desk (20m)',
+      click: () => {
+        const reminder = scheduler.triggerNow('stand', 'stand-up-from-desk');
+        showPopover(reminder.routineId);
+      },
+    },
+    {
+      label: 'Practice: 1h Office Walk',
       click: () => {
         const reminder = scheduler.triggerNow('walk', 'hourly-office-walk');
         showPopover(reminder.routineId);

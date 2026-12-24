@@ -220,10 +220,14 @@ export class SvgErgoAnimator {
     );
     this.svg.appendChild(this.chairGroup);
 
-    // Minimalist Desk
+    // Minimalist Adjustable Sit-Stand Desk (telescoping inner legs + smooth height lift)
     this.deskGroup = el('g', { fill: 'none', 'stroke-linecap': 'round' });
-    this.deskLeg1 = el('line', { x1: 370, y1: 194, x2: 370, y2: 262, stroke: 'currentColor', 'stroke-opacity': 0.18, 'stroke-width': 3.8 });
-    this.deskLeg2 = el('line', { x1: 270, y1: 194, x2: 270, y2: 262, stroke: 'currentColor', 'stroke-opacity': 0.12, 'stroke-width': 3 });
+    this.deskOuterLeg1 = el('line', { x1: 370, y1: 204, x2: 370, y2: 262, stroke: 'currentColor', 'stroke-opacity': 0.24, 'stroke-width': 5.5 });
+    this.deskOuterLeg2 = el('line', { x1: 270, y1: 204, x2: 270, y2: 262, stroke: 'currentColor', 'stroke-opacity': 0.16, 'stroke-width': 4.5 });
+    this.deskLeg1 = el('line', { x1: 370, y1: 194, x2: 370, y2: 220, stroke: 'var(--accent)', 'stroke-opacity': 0.45, 'stroke-width': 3.2 });
+    this.deskLeg2 = el('line', { x1: 270, y1: 194, x2: 270, y2: 220, stroke: 'var(--accent)', 'stroke-opacity': 0.35, 'stroke-width': 2.5 });
+    this.deskLiftIndicator = el('g', { opacity: 0 });
+    this.deskLiftIndicator.appendChild(el('path', { d: 'M256 178 L256 158 M252 163 L256 158 L260 163', stroke: 'var(--accent)', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     this.deskTopGroup = el('g');
     this.deskTopGroup.appendChild(el('rect', { x: 248, y: 188, width: 142, height: 6, rx: 3, fill: 'currentColor', opacity: 0.22 }));
     this.deskTopGroup.appendChild(
@@ -245,7 +249,7 @@ export class SvgErgoAnimator {
     this.deskTopGroup.appendChild(el('rect', { x: 377, y: 175, width: 10, height: 13, rx: 2.5, fill: 'currentColor', opacity: 0.18 }));
     this.deskTopGroup.appendChild(el('path', { d: 'M382 175 Q376 166 374 170 Q378 171 382 175', fill: '#10b981', opacity: 0.6 }));
     this.deskTopGroup.appendChild(el('path', { d: 'M382 175 Q388 165 390 170 Q386 171 382 175', fill: '#10b981', opacity: 0.75 }));
-    this.deskGroup.append(this.deskLeg1, this.deskLeg2, this.deskTopGroup);
+    this.deskGroup.append(this.deskOuterLeg1, this.deskOuterLeg2, this.deskLeg1, this.deskLeg2, this.deskTopGroup, this.deskLiftIndicator);
     this.svg.appendChild(this.deskGroup);
 
     // Distant Horizon Window (20-20-20)
@@ -654,6 +658,8 @@ export class SvgErgoAnimator {
     this.floorLine.setAttribute('opacity', 1);
     this.floorShadow.setAttribute('opacity', 0.07);
 
+    this.deskLiftIndicator.setAttribute('opacity', 0);
+
     if (mode === 'open-floor') {
       this.chairGroup.setAttribute('opacity', 0);
       this.deskGroup.setAttribute('opacity', 0);
@@ -677,12 +683,16 @@ export class SvgErgoAnimator {
       this.deskLeg1.setAttribute('y1', 194);
       this.deskLeg2.setAttribute('y1', 194);
     } else if (mode === 'desk-stand') {
+      const liftPx = clamp(pose.deskHeight ?? 1, 0, 1) * 36;
+      const topY = 194 - liftPx;
       this.chairGroup.setAttribute('opacity', 0.6);
       this.chairGroup.setAttribute('transform', 'translate(-20, 0)');
       this.deskGroup.setAttribute('opacity', 1);
-      this.deskTopGroup.setAttribute('transform', 'translate(0, -34)');
-      this.deskLeg1.setAttribute('y1', 154);
-      this.deskLeg2.setAttribute('y1', 154);
+      this.deskTopGroup.setAttribute('transform', `translate(0, ${(-liftPx).toFixed(1)})`);
+      this.deskLeg1.setAttribute('y1', topY.toFixed(1));
+      this.deskLeg2.setAttribute('y1', topY.toFixed(1));
+      this.deskLiftIndicator.setAttribute('opacity', liftPx > 4 && liftPx < 34 ? '0.9' : '0');
+      this.deskLiftIndicator.setAttribute('transform', `translate(0, ${(-liftPx * 0.6).toFixed(1)})`);
       this.floorShadow.setAttribute('cx', pose.hipX.toFixed(1));
     } else {
       this.chairGroup.setAttribute('opacity', 1);

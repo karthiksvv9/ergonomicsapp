@@ -78,6 +78,8 @@ test('ReminderScheduler fires water, eye, stretch, and hourly walk reminders', (
     nowFn: () => nowMs,
   });
 
+  assert.equal(scheduler.config.standIntervalMin, 20);
+
   // 1 min -> water
   nowMs += 61_000;
   scheduler.tick();
@@ -92,6 +94,12 @@ test('ReminderScheduler fires water, eye, stretch, and hourly walk reminders', (
   // Snooze eye for 5 min
   const snoozed = scheduler.snoozeAction('eye', 5);
   assert.equal(snoozed.activeReminder, null);
+
+  // Trigger stand & raise adjustable desk
+  const standRem = scheduler.triggerNow('stand', 'stand-up-from-desk');
+  assert.equal(standRem.type, 'stand');
+  assert.match(standRem.title, /Stand up & raise desk/i);
+  assert.equal(scheduler.completeAction('stand').stats.standsCompleted, 1);
 
   // 4 min -> walk
   nowMs += 120_000;

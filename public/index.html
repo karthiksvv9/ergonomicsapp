@@ -154,7 +154,7 @@
           <div id="libraryList" class="library-list"></div>
         </section>
 
-        <!-- 4-Timer Strip -->
+        <!-- 5-Timer Strip -->
         <section class="timer-strip" aria-label="Periodic background reminders">
           <article class="card timer-tile" data-type="water">
             <div class="tile-top">
@@ -182,7 +182,22 @@
             </div>
             <div class="tile-actions">
               <button class="tile-btn js-practice" data-type="eye" type="button">Live</button>
-              <button class="tile-btn accent js-done" data-type="eye" type="button">Done</button>
+              <button class="tile-btn accent js-done" data-type="eye" type="button">✓</button>
+            </div>
+          </article>
+
+          <article class="card timer-tile" data-type="stand">
+            <div class="tile-top">
+              <span class="timer-kicker">Stand</span>
+              <span id="summaryStand" class="tile-stat">0</span>
+            </div>
+            <span id="standCountdown" class="countdown">20:00</span>
+            <div class="progress-track">
+              <div id="standProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="tile-actions">
+              <button class="tile-btn js-practice" data-type="stand" data-routine="stand-up-from-desk" type="button">Desk</button>
+              <button class="tile-btn accent js-done" data-type="stand" type="button">✓</button>
             </div>
           </article>
 
@@ -197,13 +212,13 @@
             </div>
             <div class="tile-actions">
               <button class="tile-btn js-practice" data-type="stretch" type="button">Live</button>
-              <button class="tile-btn accent js-done" data-type="stretch" type="button">Done</button>
+              <button class="tile-btn accent js-done" data-type="stretch" type="button">✓</button>
             </div>
           </article>
 
           <article class="card timer-tile" data-type="walk">
             <div class="tile-top">
-              <span class="timer-kicker">1h Walk</span>
+              <span class="timer-kicker">Walk</span>
               <span id="summaryWalk" class="tile-stat">0</span>
             </div>
             <span id="walkCountdown" class="countdown">60:00</span>
@@ -212,7 +227,7 @@
             </div>
             <div class="tile-actions">
               <button class="tile-btn js-practice" data-type="walk" type="button">Walk</button>
-              <button class="tile-btn accent js-done" data-type="walk" type="button">Done</button>
+              <button class="tile-btn accent js-done" data-type="walk" type="button">✓</button>
             </div>
           </article>
         </section>
@@ -270,12 +285,12 @@
             <div class="section-head-row">
               <div class="group-label">Periodic Cadence (min)</div>
               <div class="preset-row">
-                <button type="button" class="preset-btn js-preset" data-water="5" data-eye="5" data-stretch="10" data-walk="30">5m Active</button>
-                <button type="button" class="preset-btn js-preset" data-water="30" data-eye="20" data-stretch="45" data-walk="60">Standard (1h Walk)</button>
+                <button type="button" class="preset-btn js-preset" data-water="5" data-eye="5" data-stand="10" data-stretch="10" data-walk="30">5m Active</button>
+                <button type="button" class="preset-btn js-preset" data-water="30" data-eye="20" data-stand="20" data-stretch="45" data-walk="60">20m Stand · 1h Walk</button>
               </div>
             </div>
             <div class="card inset-card">
-              <div class="form-row five-col">
+              <div class="form-row six-col">
                 <label class="field">
                   <span>Water</span>
                   <input id="inputWaterMin" type="number" min="1" max="240" required />
@@ -283,6 +298,10 @@
                 <label class="field">
                   <span>Eyes</span>
                   <input id="inputEyeMin" type="number" min="1" max="240" required />
+                </label>
+                <label class="field">
+                  <span>Stand</span>
+                  <input id="inputStandMin" type="number" min="1" max="240" required />
                 </label>
                 <label class="field">
                   <span>Stretch</span>

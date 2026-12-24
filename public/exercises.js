@@ -23,6 +23,7 @@ export const SIT_BASE = {
   eyeX: 0,
   eyeY: 0,
   browLift: 0,
+  deskHeight: 0,
   alignmentGood: 0,
 };
 
@@ -51,6 +52,7 @@ export const STAND_BASE = {
   eyeX: 0,
   eyeY: 0,
   browLift: 0,
+  deskHeight: 0,
   alignmentGood: 0,
 };
 
@@ -374,21 +376,21 @@ export const EXERCISES = [
   // ================= WALK & STAND-UP DESK (12) =================
   {
     id: 'stand-up-from-desk',
-    type: 'walk',
+    type: 'stand',
     category: 'Walk & Stand',
     posture: 'Sit → Stand',
     timeSlot: 'Anytime',
     label: 'Stand Up',
-    title: 'Stand Up From Desk Transition',
+    title: 'Stand Up & Raise Adjustable Desk',
     durationSec: 25,
-    cycleSec: 7.5,
+    cycleSec: 8,
     sceneMode: 'desk-stand',
     keyframes: [
-      sit(0, 'Start seated · plant feet flat under knees'),
-      sit(0.25, 'Lean slightly forward · engage core to rise', { torsoLean: 14, lUpperArm: 22, lForearm: 78, rUpperArm: 24, rForearm: 80 }),
-      stand(0.55, 'Press through heels · stand completely upright', { alignmentGood: 0.8 }),
-      stand(0.82, 'Roll shoulders back · tall standing desk posture', { torsoLean: -2, alignmentGood: 1 }),
-      stand(1, 'Stay standing for a few moments before sitting', { alignmentGood: 1 }),
+      sit(0, 'Start seated at desk · prepare to stand up', { deskHeight: 0 }),
+      sit(0.24, 'Press button & begin raising your adjustable desk', { torsoLean: 12, deskHeight: 0.25, lUpperArm: 22, lForearm: 78, rUpperArm: 48, rForearm: 88 }),
+      stand(0.55, 'Stand tall as desk reaches standing elbow height', { deskHeight: 0.85, lUpperArm: 10, lForearm: 86, rUpperArm: 12, rForearm: 88, alignmentGood: 0.9 }),
+      stand(0.82, 'Standing desk locked at 90° elbow height', { deskHeight: 1, torsoLean: -1, lUpperArm: 8, lForearm: 88, rUpperArm: 10, rForearm: 90, alignmentGood: 1 }),
+      stand(1, 'Stay standing smoothly for a few minutes', { deskHeight: 1, lUpperArm: 8, lForearm: 88, rUpperArm: 10, rForearm: 90, alignmentGood: 1 }),
     ],
   },
   {
@@ -487,7 +489,7 @@ export const EXERCISES = [
   },
   {
     id: 'standing-desk-posture',
-    type: 'walk',
+    type: 'stand',
     category: 'Walk & Stand',
     posture: 'Standing',
     timeSlot: 'Morning',
@@ -497,28 +499,28 @@ export const EXERCISES = [
     cycleSec: 6.5,
     sceneMode: 'desk-stand',
     keyframes: [
-      stand(0, 'Check slouch at standing desk · soften knees', { slouch: 0.7, torsoLean: 6, lUpperArm: 24, lForearm: 88, rUpperArm: 26, rForearm: 90 }),
-      stand(0.45, 'Stack ears, shoulders, hips, and ankles in one line', { lUpperArm: 6, lForearm: 88, rUpperArm: 8, rForearm: 90, alignmentGood: 1 }),
-      stand(0.85, 'Keep elbows at 90° · weight even on both feet', { lUpperArm: 6, lForearm: 88, rUpperArm: 8, rForearm: 90, alignmentGood: 1 }),
-      stand(1, 'Balanced upright standing posture', { alignmentGood: 1 }),
+      stand(0, 'Check slouch at standing desk · soften knees', { deskHeight: 1, slouch: 0.7, torsoLean: 6, lUpperArm: 24, lForearm: 88, rUpperArm: 26, rForearm: 90 }),
+      stand(0.45, 'Stack ears, shoulders, hips, and ankles in one line', { deskHeight: 1, lUpperArm: 6, lForearm: 88, rUpperArm: 8, rForearm: 90, alignmentGood: 1 }),
+      stand(0.85, 'Keep elbows at 90° · weight even on both feet', { deskHeight: 1, lUpperArm: 6, lForearm: 88, rUpperArm: 8, rForearm: 90, alignmentGood: 1 }),
+      stand(1, 'Balanced upright standing posture', { deskHeight: 1, alignmentGood: 1 }),
     ],
   },
   {
     id: 'sit-to-stand-reps',
-    type: 'walk',
+    type: 'stand',
     category: 'Walk & Stand',
     posture: 'Sit → Stand',
     timeSlot: 'Midday',
     label: 'Sit-to-Stand',
-    title: '3× Sit-to-Stand Desk Reps',
+    title: '3× Sit-to-Stand & Desk Height Reps',
     durationSec: 30,
     cycleSec: 5.5,
     sceneMode: 'desk-stand',
     keyframes: [
-      sit(0, 'Start seated · arms ready in front for balance', { lUpperArm: 42, lForearm: 82, rUpperArm: 46, rForearm: 86 }),
-      stand(0.45, 'Drive through heels to full standing height', { lUpperArm: 14, lForearm: 32, rUpperArm: 16, rForearm: 34, alignmentGood: 1 }),
-      stand(0.65, 'Squeeze glutes softly at top', { alignmentGood: 1 }),
-      sit(1, 'Control descent back onto chair smoothly', { lUpperArm: 42, lForearm: 82, rUpperArm: 46, rForearm: 86 }),
+      sit(0, 'Start seated · arms ready in front for balance', { deskHeight: 0, lUpperArm: 42, lForearm: 82, rUpperArm: 46, rForearm: 86 }),
+      stand(0.45, 'Drive through heels & raise desk to standing height', { deskHeight: 1, lUpperArm: 14, lForearm: 32, rUpperArm: 16, rForearm: 34, alignmentGood: 1 }),
+      stand(0.65, 'Squeeze glutes softly at top', { deskHeight: 1, alignmentGood: 1 }),
+      sit(1, 'Control descent back onto chair smoothly', { deskHeight: 0, lUpperArm: 42, lForearm: 82, rUpperArm: 46, rForearm: 86 }),
     ],
   },
   {
@@ -1493,6 +1495,7 @@ export const EXERCISES = [
 
 export const WATER_ROTATION = EXERCISES.filter((e) => e.type === 'water').map((e) => e.id);
 export const EYE_ROTATION = EXERCISES.filter((e) => e.type === 'eye').map((e) => e.id);
+export const STAND_ROTATION = EXERCISES.filter((e) => e.type === 'stand').map((e) => e.id);
 export const WALK_ROTATION = EXERCISES.filter((e) => e.type === 'walk').map((e) => e.id);
 export const STRETCH_ROTATION = EXERCISES.filter((e) => e.type === 'stretch').map((e) => e.id);
 
