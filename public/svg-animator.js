@@ -118,9 +118,14 @@ export class SvgErgoAnimator {
     const defs = el('defs');
 
     const glow = el('radialGradient', { id: 'stageGlow', cx: '50%', cy: '44%', r: '56%' });
-    glow.appendChild(el('stop', { offset: '0%', 'stop-color': 'var(--accent)', 'stop-opacity': '0.11' }));
+    glow.appendChild(el('stop', { offset: '0%', 'stop-color': 'var(--accent)', 'stop-opacity': '0.14' }));
     glow.appendChild(el('stop', { offset: '100%', 'stop-color': 'var(--accent)', 'stop-opacity': '0' }));
     defs.appendChild(glow);
+
+    const cheekGlow = el('radialGradient', { id: 'cheekGlow', cx: '50%', cy: '50%', r: '50%' });
+    cheekGlow.appendChild(el('stop', { offset: '0%', 'stop-color': '#FF8474', 'stop-opacity': '0.28' }));
+    cheekGlow.appendChild(el('stop', { offset: '100%', 'stop-color': '#FF8474', 'stop-opacity': '0' }));
+    defs.appendChild(cheekGlow);
 
     const glassClip = el('clipPath', { id: 'glassClip' });
     glassClip.appendChild(el('rect', { x: -7, y: -16, width: 14, height: 22, rx: 3.5 }));
@@ -143,8 +148,32 @@ export class SvgErgoAnimator {
 
     this.svg.appendChild(defs);
 
-    // Ambient backdrop
+    // Ambient backdrop + subtle lively studio motes
     this.svg.appendChild(el('ellipse', { cx: 220, cy: 145, rx: 205, ry: 132, fill: 'url(#stageGlow)' }));
+    this.mote1 = el('circle', { cx: 118, cy: 76, r: 2.2, fill: 'var(--accent)', opacity: 0.22 });
+    this.mote2 = el('circle', { cx: 318, cy: 92, r: 1.8, fill: 'var(--accent)', opacity: 0.18 });
+    this.mote3 = el('circle', { cx: 266, cy: 52, r: 1.5, fill: 'var(--accent)', opacity: 0.2 });
+    this.svg.append(this.mote1, this.mote2, this.mote3);
+
+    // Breathing Aura Rings (for Meditation & Breathwork)
+    this.breathAuraGroup = el('g', { opacity: 0 });
+    this.breathRing1 = el('circle', { cx: 205, cy: 160, r: 44, fill: 'var(--accent)', 'fill-opacity': 0.06, stroke: 'var(--accent)', 'stroke-opacity': 0.22, 'stroke-width': 1.2 });
+    this.breathRing2 = el('circle', { cx: 205, cy: 160, r: 64, fill: 'none', stroke: 'var(--accent)', 'stroke-opacity': 0.14, 'stroke-width': 1.0, 'stroke-dasharray': '4 5' });
+    this.breathAuraGroup.append(this.breathRing2, this.breathRing1);
+    this.svg.appendChild(this.breathAuraGroup);
+
+    // Clean Desk-Free Studio Seat (for clean-sit exercises)
+    this.cleanSeatGroup = el('g', { opacity: 0 });
+    this.cleanSeatGroup.appendChild(el('rect', { x: 142, y: 207, width: 54, height: 10, rx: 5, fill: 'currentColor', opacity: 0.18 }));
+    this.cleanSeatGroup.appendChild(el('line', { x1: 169, y1: 217, x2: 169, y2: 256, stroke: 'currentColor', 'stroke-opacity': 0.16, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    this.cleanSeatGroup.appendChild(el('path', { d: 'M150 261 L169 256 L188 261', fill: 'none', stroke: 'currentColor', 'stroke-opacity': 0.18, 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+    this.svg.appendChild(this.cleanSeatGroup);
+
+    // Meditation Mat (for meditation exercises)
+    this.meditationMatGroup = el('g', { opacity: 0 });
+    this.meditationMatGroup.appendChild(el('ellipse', { cx: 205, cy: 248, rx: 58, ry: 8.5, fill: 'var(--accent)', opacity: 0.14 }));
+    this.meditationMatGroup.appendChild(el('ellipse', { cx: 205, cy: 246, rx: 46, ry: 6, fill: 'var(--accent)', opacity: 0.22 }));
+    this.svg.appendChild(this.meditationMatGroup);
 
     // Floor & Walking Track
     this.floorShadow = el('ellipse', { cx: 196, cy: 263, rx: 66, ry: 4.5, fill: 'currentColor', opacity: 0.07 });
@@ -419,7 +448,13 @@ export class SvgErgoAnimator {
       el('path', { d: 'M-3.6 13.5 Q0 14.3 3.6 13.5', fill: 'none', stroke: '#8C1D37', 'stroke-width': 0.75, 'stroke-linecap': 'round' })
     );
 
+    // Warmth cheek glow (matches reference portrait warmth)
+    this.cheekGlowL = el('ellipse', { cx: -8.8, cy: 5.5, rx: 4.2, ry: 2.3, fill: 'url(#cheekGlow)' });
+    this.cheekGlowR = el('ellipse', { cx: 8.8, cy: 5.5, rx: 4.2, ry: 2.3, fill: 'url(#cheekGlow)' });
+
     this.faceFeatures.append(
+      this.cheekGlowL,
+      this.cheekGlowR,
       this.lEyeGroup,
       this.rEyeGroup,
       this.lBrow,
@@ -512,7 +547,8 @@ export class SvgErgoAnimator {
     if (mode === 'upper') {
       const w = 278;
       const h = 183;
-      const cx = this.routine.eyeLensMode === 'horizon' ? 255 : hipX + 42;
+      const isDeskScene = this.routine.sceneMode === 'desk-sit' || this.routine.sceneMode === 'desk-stand' || this.routine.eyeLensMode === 'horizon';
+      const cx = this.routine.eyeLensMode === 'horizon' ? 255 : isDeskScene ? hipX + 42 : hipX + 8;
       return {
         x: clamp(cx - w * 0.48, 10, 440 - w - 10),
         y: clamp(hipY - h * 0.85, 8, 290 - h - 10),
@@ -606,11 +642,33 @@ export class SvgErgoAnimator {
     }
 
     const activeCam = this.cameraOverride === 'auto' ? resolveDefaultCamera(this.routine) : this.cameraOverride;
-    const mode = this.routine.sceneMode || 'desk-sit';
+    const mode = this.routine.sceneMode || 'clean-sit';
+
+    // Animate subtle floating background motes
+    this.mote1.setAttribute('cy', (76 + Math.sin(elapsedSec * 1.1) * 4).toFixed(1));
+    this.mote2.setAttribute('cy', (92 + Math.cos(elapsedSec * 0.9) * 5).toFixed(1));
+    this.mote3.setAttribute('cx', (266 + Math.sin(elapsedSec * 0.7) * 5).toFixed(1));
+
+    this.cleanSeatGroup.setAttribute('opacity', 0);
+    this.meditationMatGroup.setAttribute('opacity', 0);
+    this.floorLine.setAttribute('opacity', 1);
+    this.floorShadow.setAttribute('opacity', 0.07);
+
     if (mode === 'open-floor') {
       this.chairGroup.setAttribute('opacity', 0);
       this.deskGroup.setAttribute('opacity', 0);
       this.floorShadow.setAttribute('cx', pose.hipX.toFixed(1));
+    } else if (mode === 'meditation') {
+      this.chairGroup.setAttribute('opacity', 0);
+      this.deskGroup.setAttribute('opacity', 0);
+      this.floorLine.setAttribute('opacity', 0);
+      this.floorShadow.setAttribute('opacity', 0);
+      this.meditationMatGroup.setAttribute('opacity', 1);
+    } else if (mode === 'clean-sit') {
+      this.chairGroup.setAttribute('opacity', 0);
+      this.deskGroup.setAttribute('opacity', 0);
+      this.cleanSeatGroup.setAttribute('opacity', activeCam === 'face' ? 0.16 : 1);
+      this.floorShadow.setAttribute('cx', '172');
     } else if (activeCam === 'face') {
       this.chairGroup.setAttribute('opacity', 0.16);
       this.chairGroup.setAttribute('transform', '');
@@ -644,23 +702,33 @@ export class SvgErgoAnimator {
     const hipX = pose.hipX;
     const hipY = pose.hipY;
 
-    // Tailored Suit Trousers & Shoes
-    const thighLen = 50;
-    const shinLen = 50;
-    const lHipX = hipX - 3;
-    const rHipX = hipX + 3;
+    // Tailored Suit Trousers & Shoes (or cross-legged lotus silhouette for meditation)
+    if (mode === 'meditation') {
+      this.lThighPath.setAttribute('d', taperedLimbPath(hipX - 4, hipY + 2, hipX - 34, hipY + 18, 7.6, 6.2));
+      this.lShinPath.setAttribute('d', taperedLimbPath(hipX - 34, hipY + 18, hipX + 4, hipY + 22, 6.0, 4.5));
+      this.lShoeGroup.setAttribute('transform', `translate(${(hipX + 4).toFixed(1)}, ${(hipY + 22).toFixed(1)})`);
 
-    const lKnee = limbEnd(lHipX, hipY, pose.lThigh, thighLen);
-    const lAnkle = limbEnd(lKnee.x, lKnee.y, pose.lShin, shinLen);
-    this.lThighPath.setAttribute('d', taperedLimbPath(lHipX, hipY, lKnee.x, lKnee.y, 7.6, 5.6));
-    this.lShinPath.setAttribute('d', taperedLimbPath(lKnee.x, lKnee.y, lAnkle.x, lAnkle.y, 5.5, 4.1));
-    this.lShoeGroup.setAttribute('transform', `translate(${lAnkle.x.toFixed(1)}, ${Math.min(258, lAnkle.y).toFixed(1)})`);
+      this.rThighPath.setAttribute('d', taperedLimbPath(hipX + 4, hipY + 2, hipX + 34, hipY + 18, 7.8, 6.3));
+      this.rShinPath.setAttribute('d', taperedLimbPath(hipX + 34, hipY + 18, hipX - 4, hipY + 22, 6.1, 4.5));
+      this.rShoeGroup.setAttribute('transform', `translate(${(hipX - 10).toFixed(1)}, ${(hipY + 22).toFixed(1)}) scale(-1, 1)`);
+    } else {
+      const thighLen = 50;
+      const shinLen = 50;
+      const lHipX = hipX - 3;
+      const rHipX = hipX + 3;
 
-    const rKnee = limbEnd(rHipX, hipY, pose.rThigh, thighLen);
-    const rAnkle = limbEnd(rKnee.x, rKnee.y, pose.rShin, shinLen);
-    this.rThighPath.setAttribute('d', taperedLimbPath(rHipX, hipY, rKnee.x, rKnee.y, 7.9, 5.8));
-    this.rShinPath.setAttribute('d', taperedLimbPath(rKnee.x, rKnee.y, rAnkle.x, rAnkle.y, 5.7, 4.2));
-    this.rShoeGroup.setAttribute('transform', `translate(${rAnkle.x.toFixed(1)}, ${Math.min(258, rAnkle.y).toFixed(1)})`);
+      const lKnee = limbEnd(lHipX, hipY, pose.lThigh, thighLen);
+      const lAnkle = limbEnd(lKnee.x, lKnee.y, pose.lShin, shinLen);
+      this.lThighPath.setAttribute('d', taperedLimbPath(lHipX, hipY, lKnee.x, lKnee.y, 7.6, 5.6));
+      this.lShinPath.setAttribute('d', taperedLimbPath(lKnee.x, lKnee.y, lAnkle.x, lAnkle.y, 5.5, 4.1));
+      this.lShoeGroup.setAttribute('transform', `translate(${lAnkle.x.toFixed(1)}, ${Math.min(258, lAnkle.y).toFixed(1)})`);
+
+      const rKnee = limbEnd(rHipX, hipY, pose.rThigh, thighLen);
+      const rAnkle = limbEnd(rKnee.x, rKnee.y, pose.rShin, shinLen);
+      this.rThighPath.setAttribute('d', taperedLimbPath(rHipX, hipY, rKnee.x, rKnee.y, 7.9, 5.8));
+      this.rShinPath.setAttribute('d', taperedLimbPath(rKnee.x, rKnee.y, rAnkle.x, rAnkle.y, 5.7, 4.2));
+      this.rShoeGroup.setAttribute('transform', `translate(${rAnkle.x.toFixed(1)}, ${Math.min(258, rAnkle.y).toFixed(1)})`);
+    }
 
     // Spine & Blazer Suit Torso
     const leanRad = ((pose.torsoLean + pose.slouch * 14) * Math.PI) / 180;
@@ -876,6 +944,22 @@ export class SvgErgoAnimator {
       this.glassGroup.setAttribute('opacity', 0);
     }
 
+    // Breathing Aura (Meditation & Mindful Breath)
+    if (this.routine.breathAura) {
+      this.breathAuraGroup.setAttribute('opacity', 1);
+      const auraWave = Math.sin(progress * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5;
+      const cxAura = shoulderCenterX;
+      const cyAura = shoulderCenterY + 12;
+      this.breathRing1.setAttribute('cx', cxAura.toFixed(1));
+      this.breathRing1.setAttribute('cy', cyAura.toFixed(1));
+      this.breathRing1.setAttribute('r', (38 + auraWave * 18).toFixed(1));
+      this.breathRing2.setAttribute('cx', cxAura.toFixed(1));
+      this.breathRing2.setAttribute('cy', cyAura.toFixed(1));
+      this.breathRing2.setAttribute('r', (54 + auraWave * 24).toFixed(1));
+    } else {
+      this.breathAuraGroup.setAttribute('opacity', 0);
+    }
+
     // Horizon Window (20-20-20)
     if (lensMode === 'horizon') {
       this.horizonGroup.setAttribute('opacity', 1);
@@ -891,13 +975,18 @@ export class SvgErgoAnimator {
 
     // Posture Alignment Plumb Line
     if (pose.alignmentGood > 0.05) {
+      const topY = Math.max(46, headY - 28);
       this.alignGroup.setAttribute('opacity', pose.alignmentGood.toFixed(2));
       this.alignLine.setAttribute('x1', headX.toFixed(1));
+      this.alignLine.setAttribute('y1', (topY + 6).toFixed(1));
       this.alignLine.setAttribute('x2', hipX.toFixed(1));
       this.alignLine.setAttribute('y2', (hipY + 12).toFixed(1));
       this.alignHalo.setAttribute('cx', headX.toFixed(1));
+      this.alignHalo.setAttribute('cy', topY.toFixed(1));
       this.alignBadge.setAttribute('cx', headX.toFixed(1));
+      this.alignBadge.setAttribute('cy', topY.toFixed(1));
       this.alignLabel.setAttribute('x', headX.toFixed(1));
+      this.alignLabel.setAttribute('y', (topY - 10).toFixed(1));
     } else {
       this.alignGroup.setAttribute('opacity', 0);
     }

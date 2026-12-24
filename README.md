@@ -4,7 +4,7 @@
 
 If you spend eight hours a day staring at a bright monitor, you already know how the afternoon feels: stiff neck, dry burning eyes, tight wrists from typing, a slumped lower back, and realizing at 4:00 PM that you barely drank a single glass of water. Most break-reminder apps just flash a tiny text popup that you immediately dismiss and ignore.
 
-**DeskWell** takes a friendlier approach. It lives quietly in your macOS menu bar or desktop system tray—no browser tab, no web app, no Dock clutter—and gently opens a native popover when it is time to hydrate, rest your eyes, stretch, or stand up for an hourly walk. Inside, a **2.5D animated business coach** demonstrates **66 guided ergonomics exercises** in real time, automatically zooming in close for eye blinking and 360° eye rolls, framing waist-up for hydration and wrist relief, and zooming out to full-body view when it is time to stand up from your desk and take a walk.
+**DeskWell** takes a friendlier approach. It lives quietly in your macOS menu bar or desktop system tray—no browser tab, no web app, no Dock clutter—and gently opens a native popover when it is time to hydrate, rest your eyes, stretch, meditate, or stand up for an hourly walk. Inside, a **2.5D animated business coach** demonstrates **72 guided ergonomics & meditation exercises** in real time, automatically zooming in close for eye blinking and 360° eye rolls, framing clean desk-free infographics for seated posture, breathing, and meditation, and zooming out to full-body view when it is time to stand up from your desk and take a walk.
 
 ---
 
@@ -30,13 +30,13 @@ If you spend eight hours a day staring at a bright monitor, you already know how
   </tr>
   <tr>
     <td align="center" width="33%">
-      <img src="assets/screenshots/coach-water.png" alt="DeskWell hydration water drinking reminder with animated character at desk" width="260" /><br />
-      <strong>Hydration Reminder</strong><br />
-      <sub>Waist-up desk framing &amp; daily water goal</sub>
+      <img src="assets/screenshots/coach-meditation.png" alt="DeskWell seated mindful meditation and expanding breathing aura animation" width="260" /><br />
+      <strong>Seated Meditation &amp; Breath</strong><br />
+      <sub>Desk-free mat pose &amp; breathing aura</sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/screenshots/library-66.png" alt="DeskWell searchable library of 66 office ergonomics and desk stretch exercises" width="260" /><br />
-      <strong>All 66 Exercises Library</strong><br />
+      <img src="assets/screenshots/library-66.png" alt="DeskWell searchable library of 72 office ergonomics and meditation exercises" width="260" /><br />
+      <strong>All 72 Exercises Library</strong><br />
       <sub>Instant search &amp; category filtering</sub>
     </td>
     <td align="center" width="33%">
@@ -220,6 +220,19 @@ Releases tight hip flexors and glutes caused by prolonged sitting.
 | **Standing Pelvic & Hip Circles** | Standing | 24s | Restoring hip joint mobility at midday |
 | **Controlled Desk Squats (Wake Up Legs)** | Standing | 28s | Waking up legs and glutes during afternoon fatigue |
 | **Standing Hip-Flexor Split Lunge** | Standing | 30s | Deep hip-flexor counter-stretch for desk workers |
+
+### 9. Meditation & Mindful Breathing (6 Exercises)
+
+Desk-free seated and standing breathwork with an expanding breathing aura to downshift stress and restore calm focus.
+
+| Exercise | Posture | Duration | Best For |
+| --- | --- | --- | --- |
+| **Seated Mindful Meditation & Breath** | Meditation | 40s | Calm cross-legged breathing and mental reset |
+| **4-7-8 Calming Breath Meditation** | Meditation | 42s | Slowing heart rate during high-stress afternoons |
+| **Morning Centering Meditation** | Meditation | 36s | Starting the workday with clear upright calm |
+| **Physiological Sigh & Shoulder Drop** | Meditation | 30s | Rapid nervous-system downshift and shoulder release |
+| **Seated Mindful Body Scan** | Meditation | 40s | Releasing jaw, neck, and lower-back tension |
+| **Standing Mindful Sun Breath** | Standing | 32s | Full-body inhale reach and calming exhale |
 
 ---
 
