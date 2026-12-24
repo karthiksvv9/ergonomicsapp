@@ -1,0 +1,35 @@
+{
+  "name": "deskwell",
+  "version": "1.0.0",
+  "description": "Open-source minimal ergonomics system tray application with live SVG posture/stretch coaching.",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "license": "MIT",
+  "bin": {
+    "deskwell": "./bin/deskwell.mjs"
+  },
+  "scripts": {
+    "start": "node bin/deskwell.mjs",
+    "stop": "node bin/deskwell.mjs stop",
+    "status": "node bin/deskwell.mjs status",
+    "fg": "node bin/deskwell.mjs --foreground",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  },
+  "keywords": [
+    "ergonomics",
+    "tray-app",
+    "menubar",
+    "wellness",
+    "hydration",
+    "20-20-20",
+    "posture",
+    "svg",
+    "open-source"
+  ]
+}

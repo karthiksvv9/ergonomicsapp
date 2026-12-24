@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeskWell</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="popover-shell">
+      <!-- Primary View -->
+      <div id="coachView" class="view">
+        <header class="topbar">
+          <div class="brand-group">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none">
+                <circle cx="12" cy="7.2" r="2.7" fill="currentColor" />
+                <path
+                  d="M6.8 19.2c0-3.1 2.3-5.4 5.2-5.4s5.2 2.3 5.2 5.4"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span id="companyNameLabel" class="company-name">DeskWell Studio</span>
+              <span class="status-line">
+                <span id="statusDot" class="status-dot"></span>
+                <span id="bgStatusText" class="app-tag">DeskWell · Tray</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button id="pinToggleBtn" class="icon-btn" type="button" title="Pin popover open" aria-label="Pin popover">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5" />
+                <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+              </svg>
+            </button>
+            <button id="pauseToggleBtn" class="icon-btn" type="button" title="Pause or resume reminders" aria-label="Pause or resume">
+              <svg id="pauseSvg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="9" y1="6" x2="9" y2="18" />
+                <line x1="15" y1="6" x2="15" y2="18" />
+              </svg>
+              <svg id="playSvg" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M8 5.5v13l10-6.5-10-6.5z" />
+              </svg>
+            </button>
+            <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle appearance" aria-label="Toggle theme">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
+            <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+                <circle cx="9" cy="7" r="2.2" fill="var(--surface)" />
+                <circle cx="15" cy="17" r="2.2" fill="var(--surface)" />
+              </svg>
+            </button>
+            <button id="minimizeBtn" class="icon-btn" type="button" title="Minimize to tray" aria-label="Minimize to tray">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="6" y1="12" x2="18" y2="12" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <h1 id="greetingHeading" class="greeting">Good afternoon, Friend</h1>
+            <p id="greetingSub" class="greeting-sub">Next break in ~20m</p>
+          </div>
+          <div class="segmented-switch" role="tablist" aria-label="View mode">
+            <button id="tabCoachBtn" class="seg-btn active" type="button" role="tab" aria-selected="true">Coach</button>
+            <button id="tabLibraryBtn" class="seg-btn" type="button" role="tab" aria-selected="false">
+              All <span id="exerciseCountBadge">66</span>
+            </button>
+          </div>
+        </section>
+
+        <div id="activeReminderBanner" class="reminder-banner hidden" role="status" aria-live="polite">
+          <div class="reminder-banner-text">
+            <span id="bannerBadge" class="banner-badge">Break</span>
+            <div class="banner-copy">
+              <strong id="bannerTitle">Time for a break</strong>
+              <p id="bannerMessage">Follow the live guide below.</p>
+            </div>
+          </div>
+          <div class="reminder-banner-actions">
+            <button id="bannerSnoozeBtn" class="btn btn-ghost btn-xs" type="button">5m</button>
+            <button id="bannerDoneBtn" class="btn btn-accent btn-xs" type="button">Done</button>
+          </div>
+        </div>
+
+        <!-- Coach Stage Panel -->
+        <section id="coachPanel" class="card stage-card" aria-label="Live SVG Practice Stage">
+          <div class="stage-header">
+            <div class="stage-title-wrap">
+              <div class="stage-meta-row">
+                <span id="routineCategory" class="eyebrow">Ergonomics</span>
+                <span id="routinePostureBadge" class="posture-chip">Seated</span>
+              </div>
+              <h2 id="routineTitle" class="stage-title">Posture Reset (90-90-90)</h2>
+            </div>
+            <div class="ring-timer" title="Routine cycle timer">
+              <svg viewBox="0 0 44 44" width="36" height="36">
+                <circle class="ring-bg" cx="22" cy="22" r="18" />
+                <circle id="stageProgressRing" class="ring-fg" cx="22" cy="22" r="18" />
+              </svg>
+              <span id="stageCountdown" class="ring-text">24s</span>
+            </div>
+          </div>
+
+          <div class="svg-stage-box">
+            <svg
+              id="ergoSvg"
+              viewBox="0 0 440 290"
+              width="100%"
+              height="100%"
+              role="img"
+              aria-label="Live animated full-body ergonomics coach"
+            ></svg>
+            <div class="live-cue-bar">
+              <span class="live-dot"></span>
+              <span id="liveCueText">Sit tall · align ears over shoulders</span>
+              <span id="liveRepText" class="rep-pill">#1</span>
+            </div>
+          </div>
+
+          <div class="routine-pills" id="routinePills" role="tablist" aria-label="Quick routines"></div>
+
+          <div class="stage-footer">
+            <div class="playback-controls">
+              <button id="animPlayPauseBtn" class="btn btn-ghost btn-sm" type="button">Pause</button>
+              <button id="animSpeedBtn" class="btn btn-ghost btn-sm" type="button" title="Animation pace">1×</button>
+              <button id="camModeBtn" class="btn btn-ghost btn-sm" type="button" title="Camera zoom">Auto</button>
+              <button id="nextRoutineBtn" class="btn btn-ghost btn-sm" type="button" title="Next exercise">Next ›</button>
+            </div>
+            <button id="completeCurrentBtn" class="btn btn-accent btn-sm" type="button">Complete</button>
+          </div>
+        </section>
+
+        <!-- 66-Exercise Library Panel -->
+        <section id="libraryPanel" class="card library-card hidden" aria-label="66 Workday Exercises">
+          <div class="library-controls">
+            <input id="librarySearchInput" class="search-input" type="search" placeholder="Search 66 exercises (walk, blink, neck, stand…)" />
+            <div id="libraryCategoryBar" class="category-chips"></div>
+          </div>
+          <div id="libraryList" class="library-list"></div>
+        </section>
+
+        <!-- 4-Timer Strip -->
+        <section class="timer-strip" aria-label="Periodic background reminders">
+          <article class="card timer-tile" data-type="water">
+            <div class="tile-top">
+              <span class="timer-kicker">Water</span>
+              <span id="summaryWater" class="tile-stat">0/8</span>
+            </div>
+            <span id="waterCountdown" class="countdown">30:00</span>
+            <div class="progress-track">
+              <div id="waterProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="tile-actions">
+              <button class="tile-btn js-practice" data-type="water" data-routine="drink-water" type="button">Live</button>
+              <button class="tile-btn accent js-done" data-type="water" type="button">+1</button>
+            </div>
+          </article>
+
+          <article class="card timer-tile" data-type="eye">
+            <div class="tile-top">
+              <span class="timer-kicker">Eyes</span>
+              <span id="summaryEye" class="tile-stat">0</span>
+            </div>
+            <span id="eyeCountdown" class="countdown">20:00</span>
+            <div class="progress-track">
+              <div id="eyeProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="tile-actions">
+              <button class="tile-btn js-practice" data-type="eye" type="button">Live</button>
+              <button class="tile-btn accent js-done" data-type="eye" type="button">Done</button>
+            </div>
+          </article>
+
+          <article class="card timer-tile" data-type="stretch">
+            <div class="tile-top">
+              <span class="timer-kicker">Stretch</span>
+              <span id="summaryStretch" class="tile-stat">0</span>
+            </div>
+            <span id="stretchCountdown" class="countdown">45:00</span>
+            <div class="progress-track">
+              <div id="stretchProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="tile-actions">
+              <button class="tile-btn js-practice" data-type="stretch" type="button">Live</button>
+              <button class="tile-btn accent js-done" data-type="stretch" type="button">Done</button>
+            </div>
+          </article>
+
+          <article class="card timer-tile" data-type="walk">
+            <div class="tile-top">
+              <span class="timer-kicker">1h Walk</span>
+              <span id="summaryWalk" class="tile-stat">0</span>
+            </div>
+            <span id="walkCountdown" class="countdown">60:00</span>
+            <div class="progress-track">
+              <div id="walkProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="tile-actions">
+              <button class="tile-btn js-practice" data-type="walk" type="button">Walk</button>
+              <button class="tile-btn accent js-done" data-type="walk" type="button">Done</button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Native Inset Settings View -->
+      <div id="settingsView" class="view hidden" aria-label="Settings">
+        <header class="settings-topbar">
+          <button id="backToCoachBtn" class="back-btn" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Back</span>
+          </button>
+          <h2 class="settings-title">Settings</h2>
+          <button id="quitAppBtn" class="quit-link" type="button">Quit</button>
+        </header>
+
+        <form id="settingsForm" class="settings-form">
+          <div class="settings-group">
+            <div class="group-label">Workspace & Greeting</div>
+            <div class="card inset-card">
+              <div class="form-row two-col">
+                <label class="field">
+                  <span>Your Name</span>
+                  <input id="inputUserName" type="text" maxlength="48" placeholder="Alex" required />
+                </label>
+                <label class="field">
+                  <span>Company Name</span>
+                  <input id="inputCompanyName" type="text" maxlength="64" placeholder="Acme Studio" required />
+                </label>
+              </div>
+              <div class="divider"></div>
+              <div class="field">
+                <span>Brand Accent Color</span>
+                <div class="color-picker-row">
+                  <div class="swatches" id="colorSwatches">
+                    <button type="button" class="swatch" data-color="#2563EB" style="background:#2563EB" aria-label="Ocean Blue"></button>
+                    <button type="button" class="swatch" data-color="#0F766E" style="background:#0F766E" aria-label="Sage Teal"></button>
+                    <button type="button" class="swatch" data-color="#4F46E5" style="background:#4F46E5" aria-label="Indigo"></button>
+                    <button type="button" class="swatch" data-color="#D97706" style="background:#D97706" aria-label="Amber"></button>
+                    <button type="button" class="swatch" data-color="#E11D48" style="background:#E11D48" aria-label="Rose"></button>
+                    <button type="button" class="swatch" data-color="#334155" style="background:#334155" aria-label="Slate"></button>
+                  </div>
+                  <label class="custom-color-wrap">
+                    <input id="inputAccentColor" type="color" value="#2563EB" />
+                    <span id="accentHexLabel">#2563EB</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="section-head-row">
+              <div class="group-label">Periodic Cadence (min)</div>
+              <div class="preset-row">
+                <button type="button" class="preset-btn js-preset" data-water="5" data-eye="5" data-stretch="10" data-walk="30">5m Active</button>
+                <button type="button" class="preset-btn js-preset" data-water="30" data-eye="20" data-stretch="45" data-walk="60">Standard (1h Walk)</button>
+              </div>
+            </div>
+            <div class="card inset-card">
+              <div class="form-row five-col">
+                <label class="field">
+                  <span>Water</span>
+                  <input id="inputWaterMin" type="number" min="1" max="240" required />
+                </label>
+                <label class="field">
+                  <span>Eyes</span>
+                  <input id="inputEyeMin" type="number" min="1" max="240" required />
+                </label>
+                <label class="field">
+                  <span>Stretch</span>
+                  <input id="inputStretchMin" type="number" min="1" max="240" required />
+                </label>
+                <label class="field">
+                  <span>Walk</span>
+                  <input id="inputWalkMin" type="number" min="1" max="240" required />
+                </label>
+                <label class="field">
+                  <span>Goal</span>
+                  <input id="inputWaterGoal" type="number" min="1" max="24" required />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-label">Tray & Notifications</div>
+            <div class="card inset-card toggle-list">
+              <label class="toggle-row">
+                <span>Auto-open popover when break fires</span>
+                <input id="inputAutoOpen" type="checkbox" />
+              </label>
+              <div class="divider"></div>
+              <label class="toggle-row">
+                <span>Native OS desktop notifications</span>
+                <input id="inputOsNotify" type="checkbox" />
+              </label>
+              <div class="divider"></div>
+              <label class="toggle-row">
+                <span>Gentle chime sound</span>
+                <input id="inputSound" type="checkbox" />
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-footer">
+            <button id="testNotifyBtn" class="btn btn-ghost" type="button">Test Walk</button>
+            <div class="settings-footer-right">
+              <button id="cancelSettingsBtn" class="btn btn-ghost" type="button">Cancel</button>
+              <button class="btn btn-accent" type="submit">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
