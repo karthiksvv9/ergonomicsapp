@@ -23,13 +23,21 @@
   },
   "keywords": [
     "ergonomics",
-    "tray-app",
-    "menubar",
-    "wellness",
-    "hydration",
+    "ergonomics-app",
+    "break-reminder",
     "20-20-20",
-    "posture",
-    "svg",
+    "eye-strain",
+    "posture-reminder",
+    "desk-stretches",
+    "hydration-reminder",
+    "tray-app",
+    "menubar-app",
+    "macos-menubar",
+    "office-wellness",
+    "rsi-prevention",
+    "standing-desk",
+    "svg-animation",
+    "electron",
     "open-source"
   ]
 }
